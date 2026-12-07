@@ -1,0 +1,33 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+
+# Exportaciones
+/build/*
+!/build/.gdignore
+*.apk
+*.aab
+*.idsig
+
+# Firma: la keystore y sus contraseñas NUNCA van al repo
+*.keystore
+*.jks
+export_credentials.cfg
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Mono/C# (no se usa, por si acaso)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Proyecto Kotlin archivado
+kotlin-original/.kotlin/
+kotlin-original/.gradle/
+kotlin-original/build/
+kotlin-original/app/build/
+kotlin-original/local.properties

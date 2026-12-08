@@ -75,7 +75,7 @@ Una rama por hito, creada desde la del hito anterior: `migracion/H1-datos`, `H2-
 
 **Se comprueba con:** la suite en verde. El catálogo (2 Mundos, 7 Niveles sin geometría, 4 Modelos y 6 Pieles) se abre en el inspector, y el Progreso sobrevive a cerrar y abrir el juego.
 
-### Tarea 1: clases de datos
+### Task 1: clases de datos
 
 **Archivos:**
 - Crear: `scripts/resources/game_config.gd`, `skin_data.gd`, `orc_model_data.gd`, `terrain_segment_data.gd`, `obstacle_data.gd`, `pit_data.gd`, `ceiling_data.gd`, `tutorial_trigger_data.gd`, `level_data.gd`, `world_data.gd`, `game_catalog.gd`
@@ -135,7 +135,7 @@ git add scripts/resources tests/unit/test_resources.gd
 git commit -m "H1: clases Resource de datos"
 ```
 
-### Tarea 2: contenido del catálogo (metadatos)
+### Task 2: contenido del catálogo (metadatos)
 
 **Archivos:**
 - Crear: `data/game_config.tres`
@@ -216,7 +216,7 @@ func test_models() -> void:
 - [ ] **Paso 4:** `tools/run-tests.sh -gselect=test_catalog.gd`. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H1: catálogo con 2 Mundos, 7 Niveles, 4 Modelos y 6 Pieles` (con `git add data mundos tests/unit/test_catalog.gd`).
 
-### Tarea 3: reglas del Progreso (`PlayerProgress`)
+### Task 3: reglas del Progreso (`PlayerProgress`)
 
 **Archivos:**
 - Crear: `scripts/core/player_progress.gd`
@@ -293,7 +293,7 @@ func test_skins_are_per_model_and_follow_active() -> void:
 - [ ] **Paso 4:** `tools/run-tests.sh -gselect=test_player_progress.gd`. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H1: reglas de Progreso, desbloqueo y Preselección`.
 
-### Tarea 4: formato del guardado (`SaveCodec`)
+### Task 4: formato del guardado (`SaveCodec`)
 
 **Archivos:**
 - Crear: `scripts/core/save_codec.gd`
@@ -352,7 +352,7 @@ func test_decode_empty_garbage_or_newer_gives_empty_progress() -> void:
 - [ ] **Paso 4:** `tools/run-tests.sh -gselect=test_save_codec.gd`. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H1: SaveCodec con save_version 1 y fixture`.
 
-### Tarea 5: autoload `SaveManager`
+### Task 5: autoload `SaveManager`
 
 **Archivos:**
 - Crear: `scripts/autoload/save_manager.gd`
@@ -398,7 +398,7 @@ func test_no_tmp_left_behind() -> void:
 - [ ] **Paso 4:** `tools/run-tests.sh -gselect=test_save_manager.gd`. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H1: autoload SaveManager`.
 
-### Tarea 6: autoload `GameState`
+### Task 6: autoload `GameState`
 
 **Archivos:**
 - Crear: `scripts/autoload/game_state.gd`
@@ -465,7 +465,7 @@ func test_complete_level_twice_emits_once() -> void:
 
 **Se comprueba con:** la suite en verde y Tierras Tóxicas 1, dibujado con rectángulos, jugable en el emulador. Hay que poder ver Start, saltos, Avisos, Muerte con Cuenta atrás, Meta y el Nivel guardado como Superado.
 
-### Tarea 7: `TerrainProfile` y ayudante `LevelFactory`
+### Task 7: `TerrainProfile` y ayudante `LevelFactory`
 
 **Archivos:**
 - Crear: `scripts/core/terrain_profile.gd`, `tests/helpers/level_factory.gd`, `tests/helpers/config_factory.gd`
@@ -520,7 +520,7 @@ func test_no_hit_if_above_step_top_minus_9() -> void:
 - [ ] **Paso 4:** `tools/run-tests.sh -gselect=test_terrain_profile.gd`. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H2: perfil de Terreno y ayudantes de test`.
 
-### Tarea 8: `OrcState` y `HazardCheck`
+### Task 8: `OrcState` y `HazardCheck`
 
 **Archivos:**
 - Crear: `scripts/core/orc_state.gd`, `scripts/core/hazard_check.gd`
@@ -568,7 +568,7 @@ func test_ceiling_kills_when_head_reaches_tip() -> void:
 - [ ] **Paso 4:** `tools/run-tests.sh -gselect=test_hazard_check.gd`. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H2: estado del Orco y detección de Peligros`.
 
-### Tarea 9: `OrcPhysics`
+### Task 9: `OrcPhysics`
 
 **Archivos:**
 - Crear: `scripts/core/orc_physics.gd`
@@ -622,7 +622,7 @@ func test_no_air_jump_after_walking_off_edge() -> void:
 - [ ] **Paso 4:** `tools/run-tests.sh -gselect=test_orc_physics.gd`. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H2: física del Orco con la regla del primer salto`.
 
-### Tarea 10: `RunSimulation`: fases, Muerte, Vidas y Cuenta atrás
+### Task 10: `RunSimulation`: fases, Muerte, Vidas y Cuenta atrás
 
 **Archivos:**
 - Crear: `scripts/core/run_simulation.gd`, `scripts/core/run_event.gd`
@@ -775,7 +775,7 @@ func test_step_clamps_delta() -> void:
 - [ ] **Paso 4:** `tools/run-tests.sh -gselect=test_run_simulation.gd`. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H2: RunSimulation con Muerte, Vidas y Cuenta atrás`.
 
-### Tarea 11: `RunSimulation`: Meta, Avance y Pausa
+### Task 11: `RunSimulation`: Meta, Avance y Pausa
 
 **Archivos:**
 - Modificar: `scripts/core/run_simulation.gd`
@@ -834,7 +834,7 @@ func test_pause_during_countdown_keeps_time_left() -> void:
 - [ ] **Paso 4:** `tools/run-tests.sh -gselect=test_run_simulation_finish_pause.gd`. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H2: Meta, Avance al 100 % y Pausa`.
 
-### Tarea 12: Tierras Tóxicas 1, Avisos de tutorial y piloto automático
+### Task 12: Tierras Tóxicas 1, Avisos de tutorial y piloto automático
 
 **Archivos:**
 - Modificar: `mundos/tierras_toxicas/niveles/nivel_01.tres`, con la geometría de `createToxicLevel1` en `LevelGenerator.kt` (2 Tramos, 2 Obstáculos, 2 Fosos y 4 Avisos), copiada tal cual
@@ -921,7 +921,7 @@ func test_completable_without_damage() -> void:
 - [ ] **Paso 4:** `tools/run-tests.sh -gselect=test_tutorial.gd` y luego `-gselect=test_level_tierras_toxicas_1.gd`. Esperado: `All tests passed!` en los dos.
 - [ ] **Paso 5:** commit `H2: Tierras Tóxicas 1 y Avisos una vez por Partida`.
 
-### Tarea 13: mapa de entradas y `TouchZones`
+### Task 13: mapa de entradas y `TouchZones`
 
 **Archivos:**
 - Modificar: `project.godot`. En `[input]`, `jump` con la barra espaciadora y `ability` sin teclas. En `[input_devices]`, `pointing/emulate_touch_from_mouse=true`.
@@ -959,7 +959,7 @@ func test_two_simultaneous_touches_emit_two_jumps() -> void:
 - [ ] **Paso 4:** `tools/run-tests.sh -gselect=test_touch_zones.gd`. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H2: acciones jump/ability y zonas táctiles`.
 
-### Tarea 14: `WorldSpace` y `CameraRig`
+### Task 14: `WorldSpace` y `CameraRig`
 
 **Archivos:**
 - Crear: `scripts/render/world_space.gd`, `scripts/game/camera_rig.gd`
@@ -1010,7 +1010,7 @@ func test_follow_smoothing() -> void:
 - [ ] **Paso 4:** `tools/run-tests.sh -gselect=test_camera.gd`. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H2: WorldSpace y cámara con el encuadre de Kotlin`.
 
-### Tarea 15: `game.tscn` jugable con formas simples
+### Task 15: `game.tscn` jugable con formas simples
 
 **Archivos:**
 - Crear: `scenes/game/game.tscn`, `scenes/game/level.tscn`, `scenes/player/orc.tscn`
@@ -1098,7 +1098,7 @@ func test_app_paused_pauses_run() -> void:
 
 **Se comprueba con:** la suite en verde. Cada Nivel carga desde su `.tres`, tiene la estructura de `docs/paridad.md` y el piloto automático lo completa con 5 Vidas.
 
-### Tarea 16: los 6 Niveles restantes (una subtarea y un commit por Nivel)
+### Task 16: los 6 Niveles restantes (una subtarea y un commit por Nivel)
 
 Las subtareas son independientes y admiten un subagente cada una.
 
@@ -1138,7 +1138,7 @@ func test_completable_without_damage() -> void:
 - [ ] **Paso 4:** el mismo comando. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H3: <Mundo> <n> (<nombre>)`.
 
-### Tarea 17: validación de los 7 Niveles
+### Task 17: validación de los 7 Niveles
 
 **Archivos:** test `tests/unit/test_all_levels.gd`.
 
@@ -1204,7 +1204,7 @@ Norma de las tareas 18 a 22:
 - Lo que tiene lógica va en funciones puras con test.
 - El dibujo se cubre con un *smoke test*: un `Node2D` de prueba llama al painter en `_draw()` y marca `drawn = true` al terminar. El test espera un fotograma y comprueba `drawn`. Además, captura del emulador.
 
-### Tarea 18: paleta y colores del Orco
+### Task 18: paleta y colores del Orco
 
 **Archivos:**
 - Crear: `scripts/render/palette.gd`, con `class_name Palette` y una constante `Color` por cada `val` de `CrazyOrcPalette.kt` en `UPPER_SNAKE`. Ejemplos: `TOXIC_SKY_TOP = Color("09070F")`, `PANEL_DARK = Color("121016EB")` (el alfa de Kotlin va al final), `GOLD_TRIM = Color("C89B3C")`.
@@ -1217,7 +1217,7 @@ Norma de las tareas 18 a 22:
 - [ ] **Paso 4:** el mismo comando. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H4: paleta del mundo y colores del Orco`.
 
-### Tarea 19: fondos, Terreno, Escalones y Fosos
+### Task 19: fondos, Terreno, Escalones y Fosos
 
 **Archivos:**
 - Crear: `scripts/render/backdrop_painter.gd`, con `static func draw(c: CanvasItem, world_id: StringName, view: Rect2, cam_x: float) -> void`. Porta `drawDarkFantasyBackground` (`GameRenderer.kt:109-274`).
@@ -1233,7 +1233,7 @@ Norma de las tareas 18 a 22:
 - [ ] **Paso 4:** `tools/run-tests.sh`. Esperado: `All tests passed!` Después, captura de Tierras Tóxicas 3 y Cuevas 3.
 - [ ] **Paso 5:** commit `H4: fondos, Terreno, Escalones y Fosos`.
 
-### Tarea 20: Techos, Obstáculos y Meta
+### Task 20: Techos, Obstáculos y Meta
 
 **Archivos:**
 - Crear: `scripts/render/ceiling_painter.gd`, con `static func draw(c: CanvasItem, ceilings: Array[CeilingData], from_x: float, to_x: float) -> void`. Porta `:477-561`.
@@ -1248,7 +1248,7 @@ Norma de las tareas 18 a 22:
 - [ ] **Paso 4:** `tools/run-tests.sh`. Esperado: `All tests passed!` Después, capturas de Tierras Tóxicas 4, Cuevas 1 y Cuevas 2.
 - [ ] **Paso 5:** commit `H4: Techos, Obstáculos y Meta`.
 
-### Tarea 21: Orcos y poses
+### Task 21: Orcos y poses
 
 **Archivos:**
 - Modificar: `scripts/render/orc_painter.gd`. Añade `static func draw(c: CanvasItem, model: OrcModelData, skin: SkinData, pose: OrcPose, rect: Rect2) -> void`, que porta `drawFierceOrc` (`:941-1282`), y `static func draw_head(c: CanvasItem, model: OrcModelData, skin: SkinData, rect: Rect2) -> void`, que porta `drawOrcHeadIcon` (`:1283-`).
@@ -1264,7 +1264,7 @@ Norma de las tareas 18 a 22:
 - [ ] **Paso 4:** `tools/run-tests.sh`. Esperado: `All tests passed!` Después, captura de los 4 Modelos (cambiándolos en `GameState`).
 - [ ] **Paso 5:** commit `H4: 4 Modelos de Orco con su Piel y sus poses`.
 
-### Tarea 22: indicador de toque
+### Task 22: indicador de toque
 
 **Archivos:**
 - Crear: `scripts/game/tap_feedback.gd`, con `class_name TapFeedback extends Node2D`, `func show_at(screen_pos: Vector2) -> void` y `static func curve(t_ms: float) -> Vector2`. `curve` devuelve `(escala, alfa)`: escala de 0,82 a 1,25 en 220 ms y alfa de 0,85 a 0 en 680 ms.
@@ -1285,7 +1285,7 @@ Norma de las tareas 18 a 22:
 
 Todas las pantallas usan solo `ui/theme.tres`. Ningún `theme_override_*`; la Tarea 33 lo vigila.
 
-### Tarea 23: autoload `SceneRouter`
+### Task 23: autoload `SceneRouter`
 
 **Archivos:**
 - Crear: `scripts/autoload/scene_router.gd`, `tests/helpers/stub_screen.tscn` y su script (un `Control` con `setup()`, `handle_back()` configurable y registro de las llamadas)
@@ -1315,7 +1315,7 @@ Las pantallas apiladas se sacan del árbol sin liberarse, y `back()` las reinser
 - [ ] **Paso 4:** el mismo comando. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H5: SceneRouter con pila y botón Atrás`.
 
-### Tarea 24: splash
+### Task 24: splash
 
 **Archivos:**
 - Crear: `scenes/ui/splash.tscn`, `scripts/ui/splash.gd`
@@ -1331,7 +1331,7 @@ Las pantallas apiladas se sacan del árbol sin liberarse, y `back()` las reinser
 - [ ] **Paso 4:** el mismo comando. Esperado: `All tests passed!` Después, arranque en el emulador.
 - [ ] **Paso 5:** commit `H5: splash con carga real`.
 
-### Tarea 25: menú principal
+### Task 25: menú principal
 
 **Archivos:**
 - Crear: `scenes/ui/main_menu.tscn`, `scripts/ui/main_menu.gd`
@@ -1349,7 +1349,7 @@ Textos literales de `MainMenuScreen.kt`: "CRAZY ORCS", "GUERRERO ACTIVO", "Piel:
 - [ ] **Paso 4:** el mismo comando. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H5: menú principal`.
 
-### Tarea 26: selección de Avatar
+### Task 26: selección de Avatar
 
 **Archivos:**
 - Crear: `scenes/ui/avatar_selection.tscn`, `scripts/ui/avatar_selection.gd`. La vista previa es un `OrcView` estático.
@@ -1367,7 +1367,7 @@ Textos literales de `AvatarSelectionScreen.kt`: "Atrás", "SELECCIÓN DE AVATAR"
 - [ ] **Paso 4:** el mismo comando. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H5: selección de Avatar`.
 
-### Tarea 27: selector de niveles
+### Task 27: selector de niveles
 
 **Archivos:**
 - Crear: `scenes/ui/level_selector.tscn`, `scripts/ui/level_selector.gd` (con `setup({"world_id": …})`)
@@ -1386,7 +1386,7 @@ Textos literales de `LevelSelectorScreen.kt`: nombre del Mundo en mayúsculas, "
 - [ ] **Paso 4:** el mismo comando. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H5: selector de niveles con la Preselección nueva`.
 
-### Tarea 28: HUD
+### Task 28: HUD
 
 **Archivos:**
 - Crear: `scenes/ui/hud.tscn`, `scripts/ui/hud.gd`
@@ -1404,7 +1404,7 @@ Textos literales de `LevelSelectorScreen.kt`: nombre del Mundo en mayúsculas, "
 - [ ] **Paso 4:** el mismo comando. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H5: HUD con Pausa, Vidas y Avance`.
 
-### Tarea 29: overlays
+### Task 29: overlays
 
 **Archivos:** `scenes/ui/overlays/{ready_panel,countdown,pause_panel,tutorial_panel,finished_panel,game_over_panel}.tscn` y sus scripts en `scripts/ui/overlays/`. Test: `tests/scenes/test_overlays.gd`.
 
@@ -1422,7 +1422,7 @@ Textos literales de `LevelSelectorScreen.kt`: nombre del Mundo en mayúsculas, "
 - [ ] **Paso 4:** el mismo comando. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H5: overlays de Partida`.
 
-### Tarea 30: conectar la Partida
+### Task 30: conectar la Partida
 
 **Archivos:**
 - Modificar: `scenes/game/game.tscn`, `scripts/game/game_session.gd`. Quita el `Label` y los toques provisionales de la Tarea 15 y añade HUD y overlays.
@@ -1451,7 +1451,7 @@ Los botones hacen esto:
 - [ ] **Paso 4:** `tools/run-tests.sh`. Esperado: `All tests passed!` Después, en el emulador, el recorrido completo pulsando Atrás en cada pantalla.
 - [ ] **Paso 5:** commit `H5: Partida conectada con overlays y router`.
 
-### Tarea 31: área segura y tamaño táctil
+### Task 31: área segura y tamaño táctil
 
 **Archivos:**
 - Crear: `scripts/ui/safe_area.gd`, con `class_name SafeArea` y `static func margins(screen_px: Vector2i, safe_px: Rect2i, viewport: Vector2) -> Vector4`, que devuelve izquierda, arriba, derecha y abajo en unidades. Lo usa un `MarginContainer` en `hud.tscn` y en los overlays.
@@ -1471,7 +1471,7 @@ Los botones hacen esto:
 
 **Se comprueba con:** la suite en verde, ninguna escena con estilos sueltos y capturas de todas las pantallas coherentes con Kotlin.
 
-### Tarea 32: `ui/theme.tres` desde Kotlin
+### Task 32: `ui/theme.tres` desde Kotlin
 
 **Archivos:**
 - Modificar: `ui/theme.tres`, `ui/DESIGN.md`
@@ -1496,7 +1496,7 @@ Los tamaños de letra salen de `Type.kt` y de los `sp` de cada pantalla.
 - [ ] **Paso 4:** el mismo comando. Esperado: `All tests passed!`
 - [ ] **Paso 5:** commit `H6: theme.tres y DESIGN.md desde la paleta de Kotlin`.
 
-### Tarea 33: ningún estilo suelto
+### Task 33: ningún estilo suelto
 
 **Archivos:**
 - Test: `tests/unit/test_no_style_overrides.gd`
@@ -1514,7 +1514,7 @@ Los tamaños de letra salen de `Type.kt` y de los `sp` de cada pantalla.
 
 **Se comprueba con:** todas las filas de `docs/paridad.md` con "Comprobado" relleno y ninguna en "falta", y el juego probado en el emulador y en un móvil real.
 
-### Tarea 34: recorrido de la paridad
+### Task 34: recorrido de la paridad
 
 **Archivos:** `docs/paridad.md`.
 
@@ -1523,13 +1523,13 @@ Los tamaños de letra salen de `Type.kt` y de los `sp` de cada pantalla.
 - [ ] **Paso 3:** cada fila en "falta" pasa a ser una tarea nueva con el formato de este plan, y se ejecuta antes de seguir.
 - [ ] **Paso 4:** commit `H7: paridad comprobada`.
 
-### Tarea 35: móvil real
+### Task 35: móvil real
 
 - [ ] **Paso 1 (usuario):** instalar el APK en el móvil y jugar los 7 Niveles. Confirmar el tacto del salto, pendiente desde el paso 5, y Atrás en cada pantalla.
 - [ ] **Paso 2:** confirmar o ajustar los "Valores validados" de `docs/paridad.md` y `data/game_config.tres`. Si cambia algún valor de `GameConfig`, actualizar `test_game_config_defaults_match_kotlin` y volver a pasar la suite.
 - [ ] **Paso 3:** commit `H7: valores confirmados en móvil`.
 
-### Tarea 36: limpieza
+### Task 36: limpieza
 
 **Archivos:** borrar `prototypes/movimiento/` y `scenes/main.tscn`.
 

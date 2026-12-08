@@ -73,3 +73,19 @@ func test_resume_without_pause_does_nothing() -> void:
 	sim.start()
 	sim.resume()
 	assert_eq(sim.phase, P.PLAYING)
+
+
+func test_pause_while_dying_freezes_and_resumes() -> void:  # revisión final I2
+	var l := LevelFactory.level(7920, 7920)
+	l.obstacles = [LevelFactory.obstacle(100, 44, 50)]
+	var sim := RunSimulation.new(l, GameConfig.new())
+	sim.start()
+	while sim.phase != P.DYING:
+		sim.step(1.0 / 60.0)
+	sim.pause()
+	var progress := sim.death_progress
+	for i in 40:
+		sim.step(0.05)
+	assert_eq([sim.phase, sim.death_progress], [P.PAUSED, progress])
+	sim.resume()
+	assert_eq(sim.phase, P.DYING)

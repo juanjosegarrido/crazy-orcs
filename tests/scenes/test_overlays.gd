@@ -36,7 +36,7 @@ func test_pause_panel_buttons() -> void:
 		assert_signal_emitted(o, pair[1])
 
 
-func test_tutorial_panel_texts_and_tap() -> void:
+func test_tutorial_panel_texts_and_ignores_input() -> void:
 	var o := _make("tutorial_panel")
 	var t := TutorialTriggerData.new()
 	t.title = "SALTO BÁSICO"
@@ -46,11 +46,7 @@ func test_tutorial_panel_texts_and_tap() -> void:
 	assert_has(texts, "SALTO BÁSICO")
 	assert_has(texts, t.message)
 	assert_has(texts, "Toca cualquier lugar de la pantalla para continuar")
-	var tap := InputEventScreenTouch.new()
-	tap.pressed = true
-	tap.position = Vector2(100, 600)  # también en la mitad izquierda
-	o._gui_input(tap)
-	assert_signal_emitted(o, "dismissed")
+	assert_eq(o.mouse_filter, Control.MOUSE_FILTER_IGNORE)  # lo cierra TouchZones, no el panel
 
 
 func test_finished_panel_text_and_buttons() -> void:

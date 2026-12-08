@@ -53,6 +53,16 @@ func back() -> void:
 	get_tree().current_scene = previous
 
 
+## Saca la pantalla actual sin preguntarle (botón "Niveles": la Partida no debe interceptarlo).
+func pop() -> void:
+	if _stack.size() <= 1:
+		return
+	_stack.pop_back().queue_free()
+	var previous := current()
+	get_tree().root.add_child(previous)
+	get_tree().current_scene = previous
+
+
 func current() -> Node:
 	return null if _stack.is_empty() else _stack[-1]
 

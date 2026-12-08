@@ -50,9 +50,9 @@ func jump() -> void:
 	OrcPhysics.try_jump(orc, config)
 
 
-## Pausa desde PLAYING, COUNTDOWN o TUTORIAL_PAUSED; resume() vuelve a la fase previa.
+## Pausa desde PLAYING, COUNTDOWN, TUTORIAL_PAUSED o DYING; resume() vuelve a la fase previa.
 func pause() -> void:
-	if phase in [Phase.PLAYING, Phase.COUNTDOWN, Phase.TUTORIAL_PAUSED]:
+	if phase in [Phase.PLAYING, Phase.COUNTDOWN, Phase.TUTORIAL_PAUSED, Phase.DYING]:
 		_phase_before_pause = phase
 		phase = Phase.PAUSED
 

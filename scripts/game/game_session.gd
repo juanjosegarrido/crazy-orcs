@@ -37,11 +37,10 @@ func _ready() -> void:
 	_touch.jump_tapped.connect(_on_jump_tapped)
 	_hud.pause_pressed.connect(func() -> void: sim.pause())
 	_ready_panel.start_pressed.connect(func() -> void: sim.start())
-	_tutorial_panel.dismissed.connect(func() -> void: sim.dismiss_tutorial())
 	_pause_panel.resume_pressed.connect(func() -> void: sim.resume())
 	for panel: Control in [_pause_panel, _finished_panel, _game_over_panel]:
 		panel.retry_pressed.connect(_retry)
-		panel.levels_pressed.connect(SceneRouter.back)
+		panel.levels_pressed.connect(SceneRouter.pop)
 	_pause_panel.menu_pressed.connect(SceneRouter.reset_to.bind(&"main_menu", {}))
 	_finished_panel.next_pressed.connect(_next_level)
 	_new_run()
@@ -117,7 +116,7 @@ func on_tap(kind: StringName) -> void:
 ## Botón Atrás (regla 14). true si la Partida lo ha resuelto.
 func handle_back() -> bool:
 	match sim.phase:
-		P.PLAYING, P.COUNTDOWN, P.TUTORIAL_PAUSED:
+		P.PLAYING, P.COUNTDOWN, P.TUTORIAL_PAUSED, P.DYING:
 			sim.pause()
 			return true
 		P.PAUSED:

@@ -94,18 +94,36 @@ func test_game_over_shows_panel_not_menu() -> void:
 	assert_eq(SceneRouter.depth(), 2)
 
 
-func test_tutorial_panel_dismiss_resumes_without_jump() -> void:
-	_start()
-	while _game().sim.phase == P.PLAYING:
-		_game()._physics_process(1.0 / 60.0)
-	await wait_process_frames(1)
-	assert_true(_game().get_node("%TutorialPanel").visible)
-	_game().get_node("%TutorialPanel").dismissed.emit()
-	assert_eq([_game().sim.phase, _game().sim.orc.vy], [P.PLAYING, 0.0])
-
-
 func test_finished_panel_hides_next_on_last_level() -> void:
 	SceneRouter.go_to(&"game", {"world_id": &"cuevas", "number": 3})
 	_game().sim.phase = P.FINISHED
 	await wait_process_frames(2)
 	assert_false(UiTestEnv.button(_game().get_node("%FinishedPanel"), "Siguiente Nivel").visible)
+
+
+func test_levels_from_pause_leaves_game() -> void:  # revisión final C1
+	_start()
+	_game().sim.pause()
+	_game().get_node("%PausePanel").levels_pressed.emit()
+	assert_eq(SceneRouter.depth(), 1)
+
+
+func test_real_touch_dismisses_tutorial_without_jump() -> void:  # revisión final I1: un solo camino para cerrar
+	_start()
+	while _game().sim.phase == P.PLAYING:
+		_game()._physics_process(1.0 / 60.0)
+	assert_eq(_game().get_node("%TutorialPanel").mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	var tap := InputEventScreenTouch.new()
+	tap.pressed = true
+	tap.position = Vector2(1000, 400)
+	_game().get_node("%TouchZones").process_touch(tap)
+	assert_eq([_game().sim.phase, _game().sim.orc.vy, _game().sim.orc.grounded], [P.PLAYING, 0.0, true])
+
+
+func test_back_while_dying_pauses() -> void:  # revisión final I2
+	_start()
+	_game().sim.phase = P.DYING
+	SceneRouter.back()
+	assert_eq([_game().sim.phase, SceneRouter.depth()], [P.PAUSED, 2])
+	_game().sim.resume()
+	assert_eq(_game().sim.phase, P.DYING)

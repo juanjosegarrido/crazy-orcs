@@ -1,6 +1,6 @@
 # Crazy Orcs
 
-Plataformas 2D de carrera automática para Android: un **Orco** atraviesa **Niveles** agrupados en **Mundos**, saltando **Peligros** hasta cruzar la **Meta**. Este glosario fija el vocabulario del juego, tomado del comportamiento de la versión Kotlin (`kotlin-original/`), que es la referencia de la migración.
+Plataformas 2D de carrera automática para Android: un **Orco** atraviesa **Niveles** agrupados en **Mundos**, saltando **Peligros** hasta cruzar la **Meta**. Este glosario fija el vocabulario del juego, tomado del comportamiento de la versión Kotlin (`kotlin-original/`, archivada en la etiqueta de git `kotlin-final`), que es la referencia de la migración.
 
 ## Lenguaje
 

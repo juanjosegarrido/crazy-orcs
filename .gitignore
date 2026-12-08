@@ -25,9 +25,3 @@ desktop.ini
 data_*/
 mono_crash.*.json
 
-# Proyecto Kotlin archivado
-kotlin-original/.kotlin/
-kotlin-original/.gradle/
-kotlin-original/build/
-kotlin-original/app/build/
-kotlin-original/local.properties

@@ -6,7 +6,7 @@ Juego de plataformas 2D para Android hecho con **Godot 4** (GDScript). En desarr
 
 Un orco atraviesa niveles llenos de peligros con **desplazamiento automático**: corre solo a velocidad constante, como en un runner, y el jugador solo decide cuándo saltar. El estilo es el de los plataformas clásicos, pero más **frenético**: el ritmo no para y hay que reaccionar rápido.
 
-Se está migrando desde una versión anterior en Kotlin (`kotlin-original/`). El vocabulario y las reglas están en [`CONTEXT.md`](CONTEXT.md), y lo que se conserva, mejora o descarta, en [`docs/paridad.md`](docs/paridad.md).
+Se migró desde una versión anterior en Kotlin, que ya no está en el repositorio: queda en la etiqueta de git `kotlin-final` (`git checkout kotlin-final -- kotlin-original` para recuperarla). El vocabulario y las reglas están en [`CONTEXT.md`](CONTEXT.md), y lo que se conservó, mejoró o descartó, en [`docs/paridad.md`](docs/paridad.md).
 
 - **Mundos:** los niveles se agrupan en **Mundos**, cada uno con su aspecto y sus propios peligros. Dentro de un Mundo, los niveles se desbloquean en orden; los Mundos no se bloquean entre sí.
 - **Salto:** el orco siempre puede saltar, en todos los niveles, tocando la mitad derecha de la pantalla. En el aire puede encadenar un doble salto.

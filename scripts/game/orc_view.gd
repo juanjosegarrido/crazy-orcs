@@ -1,24 +1,40 @@
 class_name OrcView
 extends Node2D
-## Vista del Orco. Provisional (H2): rectángulo con el color de la Piel. En H4, OrcPainter.
+## Vista del Orco (ADR 0007): se coloca con WorldSpace y se dibuja con OrcPainter.
 
-var _skin_color := Color(0.29, 0.42, 0.2)
+var _model: OrcModelData
+var _skin: SkinData
 var _size := Vector2(44, 52)
-var _dying := false
+var _pose := OrcPose.new()
+
+
+static func pose_for(orc: OrcState, phase: RunSimulation.Phase, death_progress: float) -> OrcPose:
+	var pose := OrcPose.new()
+	pose.anim_time = orc.anim_time
+	if phase == RunSimulation.Phase.DYING:
+		pose.kind = OrcPose.Kind.DEATH
+		pose.death_progress = death_progress
+	elif orc.grounded:
+		pose.kind = OrcPose.Kind.RUN
+	else:
+		pose.kind = OrcPose.Kind.JUMP
+		pose.double_jump = orc.jumps_used >= 2
+	return pose
 
 
 func show_avatar(model: OrcModelData, skin: SkinData) -> void:
-	if skin != null:
-		_skin_color = skin.base
+	_model = model
+	_skin = skin
 	queue_redraw()
 
 
 func update_pose(orc: OrcState, phase: RunSimulation.Phase, death_progress: float) -> void:
 	_size = Vector2(orc.width, orc.height)
 	position = WorldSpace.to_view(Vector2(orc.x, orc.y + orc.height))
-	_dying = phase == RunSimulation.Phase.DYING
+	_pose = pose_for(orc, phase, death_progress)
 	queue_redraw()
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, _size), Color(0.85, 0.2, 0.2) if _dying else _skin_color)
+	if _model != null and _skin != null:
+		OrcPainter.draw(self, _model, _skin, _pose, Rect2(Vector2.ZERO, _size))

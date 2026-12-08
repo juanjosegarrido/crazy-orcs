@@ -25,3 +25,15 @@ static func rel(rect: Rect2, pts: Array) -> PackedVector2Array:
 	for p: Vector2 in pts:
 		out.append(rect.position + p * rect.size)
 	return out
+
+
+static func round_rect(rect: Rect2, radius: float, corner_points := 5) -> PackedVector2Array:
+	var r := minf(radius, minf(rect.size.x, rect.size.y) * 0.5)
+	var pts := PackedVector2Array()
+	var centers := [rect.position + Vector2(rect.size.x - r, r), rect.end - Vector2(r, r),
+		rect.position + Vector2(r, rect.size.y - r), rect.position + Vector2(r, r)]
+	for k in 4:
+		for i in corner_points + 1:
+			var a := -PI * 0.5 + PI * 0.5 * k + PI * 0.5 * i / corner_points
+			pts.append(centers[k] + Vector2(cos(a), sin(a)) * r)
+	return pts

@@ -33,3 +33,16 @@ func test_draws_finish() -> void:
 	var p := _probe(func(c: CanvasItem) -> void: FinishPainter.draw(c, Vector2(6400, 52), cat.config))
 	await wait_process_frames(2)
 	assert_true(p.drawn)
+
+
+func test_draws_each_model_and_head() -> void:
+	for m: OrcModelData in cat.models:
+		for pose_kind: OrcPose.Kind in OrcPose.Kind.values():
+			var pose := OrcPose.new()
+			pose.kind = pose_kind
+			pose.death_progress = 0.5
+			var p := _probe(func(c: CanvasItem) -> void:
+				OrcPainter.draw(c, m, m.default_skin, pose, Rect2(0, 0, 44, 52))
+				OrcPainter.draw_head(c, m, m.default_skin, Rect2(0, 0, 24, 24)))
+			await wait_process_frames(2)
+			assert_true(p.drawn, "%s %d" % [m.id, pose_kind])

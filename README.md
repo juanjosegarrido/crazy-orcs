@@ -67,7 +67,7 @@ ui/theme.tres        Única fuente de verdad visual (documentada en ui/DESIGN.md
 prototypes/          Escenas desechables para probar ideas
 tests/               Tests (unit/, scenes/) y fixtures/saves/ para guardados de versiones anteriores
 docs/adr/            Decisiones de arquitectura
-addons/              Addons de Godot (framework de tests cuando se elija)
+addons/              Addons de Godot (GUT, framework de tests)
 build/               Salida de exportación (ignorada por git y por Godot)
 ```
 

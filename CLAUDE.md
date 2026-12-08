@@ -71,4 +71,4 @@ Los dos scripts tienen permiso en `.claude/settings.json` para ejecutarse sin pr
 ## Pendiente de configurar
 
 1. Preset de exportación Android (`export_presets.cfg`) con el nombre de paquete definitivo, Version Code 1 y Version Name 0.1.0.
-2. Mapa de entradas (acción `jump` y la de la habilidad extra) y controles táctiles.
+2. `target_sdk` 36 en los presets y keystore de release (variables `GODOT_ANDROID_KEYSTORE_RELEASE_*`), antes de publicar.

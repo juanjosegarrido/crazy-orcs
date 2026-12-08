@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/ui/level_selector.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/ui/orc_preview.gd" id="2"]
 
+[ext_resource type="Script" path="res://scripts/ui/safe_margin_container.gd" id="sm2"]
+
 [node name="LevelSelector" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -30,6 +32,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"ScreenMargin"
+script = ExtResource("sm2")
 
 [node name="V" type="VBoxContainer" parent="SafeMargin"]
 layout_mode = 2

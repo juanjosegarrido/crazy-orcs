@@ -93,3 +93,8 @@ func test_app_paused_pauses_run() -> void:
 	_start()
 	session._notification(NOTIFICATION_APPLICATION_PAUSED)
 	assert_eq(session.sim.phase, P.PAUSED)
+
+
+func test_game_buttons_never_take_focus() -> void:  # revisión M5: la barra espaciadora salta, no pulsa botones
+	for b: Button in session.find_children("*", "Button", true, false):
+		assert_eq(b.focus_mode, Control.FOCUS_NONE, b.text)

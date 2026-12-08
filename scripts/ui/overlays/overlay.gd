@@ -53,6 +53,7 @@ func _buttons(specs: Array) -> HBoxContainer:
 		b.text = spec[0]
 		b.theme_type_variation = spec[1]
 		b.custom_minimum_size = Vector2(200, MIN_TOUCH)
+		b.focus_mode = Control.FOCUS_NONE  # en la Partida la barra espaciadora es para saltar
 		b.pressed.connect((spec[2] as Signal).emit)
 		row.add_child(b)
 	_box.add_child(row)

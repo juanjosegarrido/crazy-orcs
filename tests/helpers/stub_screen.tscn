@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/helpers/stub_screen.gd" id="1"]
+
+[node name="StubScreen" type="Control"]
+script = ExtResource("1")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skin_data.gd" id="1_rli4f"]
+
+[resource]
+script = ExtResource("1_rli4f")
+id = &"marron_tierra"
+display_name = "Marrón Tierra"
+base = Color(0.43137255, 0.29411766, 0.2, 1)
+shadow = Color(0.24313726, 0.15294118, 0.09411765, 1)
+highlight = Color(0.54901963, 0.3882353, 0.2784314, 1)

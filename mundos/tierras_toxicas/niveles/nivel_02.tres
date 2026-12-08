@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ceiling_data.gd" id="1_luc61"]
+[ext_resource type="Script" path="res://scripts/resources/obstacle_data.gd" id="2_rlalc"]
+[ext_resource type="Script" path="res://scripts/resources/pit_data.gd" id="3_ktp87"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="4_dxysg"]
+[ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_2bmpg"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_i4yqn"]
+
+[sub_resource type="Resource" id="Resource_luc61"]
+script = ExtResource("2_rlalc")
+id = &"t2_obs_1"
+x = 1040.0
+width = 46.0
+height = 74.0
+
+[sub_resource type="Resource" id="Resource_rlalc"]
+script = ExtResource("2_rlalc")
+id = &"t2_obs_2"
+x = 1660.0
+width = 54.0
+height = 84.0
+visual = 1
+
+[sub_resource type="Resource" id="Resource_ktp87"]
+script = ExtResource("2_rlalc")
+id = &"t2_obs_3"
+x = 2820.0
+width = 48.0
+height = 78.0
+
+[sub_resource type="Resource" id="Resource_dxysg"]
+script = ExtResource("2_rlalc")
+id = &"t2_obs_4"
+x = 3520.0
+width = 56.0
+height = 92.0
+visual = 1
+
+[sub_resource type="Resource" id="Resource_2bmpg"]
+script = ExtResource("2_rlalc")
+id = &"t2_obs_5"
+x = 4780.0
+width = 50.0
+height = 86.0
+
+[sub_resource type="Resource" id="Resource_i4yqn"]
+script = ExtResource("2_rlalc")
+id = &"t2_obs_6"
+x = 5520.0
+width = 58.0
+height = 95.0
+visual = 1
+
+[sub_resource type="Resource" id="Resource_xdhn6"]
+script = ExtResource("2_rlalc")
+id = &"t2_obs_7"
+x = 6780.0
+width = 52.0
+height = 88.0
+
+[sub_resource type="Resource" id="Resource_78pex"]
+script = ExtResource("3_ktp87")
+id = &"t2_pit_1"
+x = 2220.0
+width = 132.0
+
+[sub_resource type="Resource" id="Resource_wff34"]
+script = ExtResource("3_ktp87")
+id = &"t2_pit_2"
+x = 4120.0
+width = 250.0
+is_long = true
+
+[sub_resource type="Resource" id="Resource_ypvu7"]
+script = ExtResource("3_ktp87")
+id = &"t2_pit_3"
+x = 6120.0
+width = 138.0
+
+[sub_resource type="Resource" id="Resource_4qlig"]
+script = ExtResource("3_ktp87")
+id = &"t2_pit_4"
+x = 7160.0
+width = 255.0
+is_long = true
+
+[sub_resource type="Resource" id="Resource_v8rfb"]
+script = ExtResource("5_2bmpg")
+end_x = 8320.0
+
+[resource]
+script = ExtResource("4_dxysg")
+number = 2
+short_label = "Nivel 2 • Estándar"
+display_name = "Tierras Tóxicas • Nivel 2"
+subtitle = "Travesía clásica entre fosos, troncos y piedras ácidas"
+total_length = 7920.0
+finish = Vector2(7700, 0)
+terrain = Array[ExtResource("5_2bmpg")]([SubResource("Resource_v8rfb")])
+obstacles = Array[ExtResource("2_rlalc")]([SubResource("Resource_luc61"), SubResource("Resource_rlalc"), SubResource("Resource_ktp87"), SubResource("Resource_dxysg"), SubResource("Resource_2bmpg"), SubResource("Resource_i4yqn"), SubResource("Resource_xdhn6")])
+pits = Array[ExtResource("3_ktp87")]([SubResource("Resource_78pex"), SubResource("Resource_wff34"), SubResource("Resource_ypvu7"), SubResource("Resource_4qlig")])

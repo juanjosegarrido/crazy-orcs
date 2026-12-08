@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ceiling_data.gd" id="1_75ar1"]
+[ext_resource type="Script" path="res://scripts/resources/obstacle_data.gd" id="2_j7vm3"]
+[ext_resource type="Script" path="res://scripts/resources/pit_data.gd" id="3_pw1k6"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="4_opp3i"]
+[ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_w0tts"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_ybcpk"]
+
+[sub_resource type="Resource" id="Resource_75ar1"]
+script = ExtResource("1_75ar1")
+id = &"c1_ceil_1"
+start_x = 750.0
+end_x = 2480.0
+ceiling_y = 308.0
+
+[sub_resource type="Resource" id="Resource_j7vm3"]
+script = ExtResource("1_75ar1")
+id = &"c1_ceil_2"
+start_x = 2660.0
+end_x = 4120.0
+ceiling_y = 278.0
+stalactite_height = 32.0
+
+[sub_resource type="Resource" id="Resource_pw1k6"]
+script = ExtResource("1_75ar1")
+id = &"c1_ceil_3"
+start_x = 4720.0
+end_x = 5600.0
+ceiling_y = 256.0
+stalactite_height = 32.0
+
+[sub_resource type="Resource" id="Resource_opp3i"]
+script = ExtResource("1_75ar1")
+id = &"c1_ceil_4"
+start_x = 6200.0
+end_x = 7520.0
+ceiling_y = 256.0
+stalactite_height = 32.0
+
+[sub_resource type="Resource" id="Resource_w0tts"]
+script = ExtResource("2_j7vm3")
+id = &"c1_obs_1"
+x = 1040.0
+width = 50.0
+height = 70.0
+visual = 3
+
+[sub_resource type="Resource" id="Resource_ybcpk"]
+script = ExtResource("2_j7vm3")
+id = &"c1_obs_2"
+x = 2220.0
+width = 52.0
+height = 74.0
+visual = 2
+
+[sub_resource type="Resource" id="Resource_tq1f1"]
+script = ExtResource("2_j7vm3")
+id = &"c1_obs_3"
+x = 3560.0
+width = 54.0
+height = 76.0
+visual = 3
+
+[sub_resource type="Resource" id="Resource_cs17n"]
+script = ExtResource("2_j7vm3")
+id = &"c1_obs_4"
+x = 5080.0
+width = 56.0
+height = 80.0
+visual = 2
+
+[sub_resource type="Resource" id="Resource_skb3f"]
+script = ExtResource("2_j7vm3")
+id = &"c1_obs_5"
+x = 6380.0
+width = 52.0
+height = 72.0
+visual = 3
+
+[sub_resource type="Resource" id="Resource_47ubk"]
+script = ExtResource("2_j7vm3")
+id = &"c1_obs_6"
+x = 7160.0
+width = 58.0
+height = 78.0
+visual = 2
+
+[sub_resource type="Resource" id="Resource_u2tre"]
+script = ExtResource("3_pw1k6")
+id = &"c1_pit_1"
+x = 1620.0
+width = 132.0
+
+[sub_resource type="Resource" id="Resource_3comr"]
+script = ExtResource("3_pw1k6")
+id = &"c1_pit_2"
+x = 2860.0
+width = 140.0
+
+[sub_resource type="Resource" id="Resource_rgb0c"]
+script = ExtResource("3_pw1k6")
+id = &"c1_pit_3"
+x = 4280.0
+width = 232.0
+is_long = true
+
+[sub_resource type="Resource" id="Resource_jguno"]
+script = ExtResource("3_pw1k6")
+id = &"c1_pit_4"
+x = 5760.0
+width = 238.0
+is_long = true
+
+[sub_resource type="Resource" id="Resource_f6iwh"]
+script = ExtResource("5_w0tts")
+end_x = 8320.0
+
+[resource]
+script = ExtResource("4_opp3i")
+number = 1
+short_label = "Nivel 1 • Galerías"
+display_name = "Cuevas • Nivel 1"
+subtitle = "Bóvedas subterráneas con estalactitas y estalagmitas"
+total_length = 7920.0
+finish = Vector2(7700, 0)
+terrain = Array[ExtResource("5_w0tts")]([SubResource("Resource_f6iwh")])
+obstacles = Array[ExtResource("2_j7vm3")]([SubResource("Resource_w0tts"), SubResource("Resource_ybcpk"), SubResource("Resource_tq1f1"), SubResource("Resource_cs17n"), SubResource("Resource_skb3f"), SubResource("Resource_47ubk")])
+pits = Array[ExtResource("3_pw1k6")]([SubResource("Resource_u2tre"), SubResource("Resource_3comr"), SubResource("Resource_rgb0c"), SubResource("Resource_jguno")])
+ceilings = Array[ExtResource("1_75ar1")]([SubResource("Resource_75ar1"), SubResource("Resource_j7vm3"), SubResource("Resource_pw1k6"), SubResource("Resource_opp3i")])

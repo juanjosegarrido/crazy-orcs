@@ -1,0 +1,154 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ceiling_data.gd" id="1_na3sg"]
+[ext_resource type="Script" path="res://scripts/resources/obstacle_data.gd" id="2_q5d7c"]
+[ext_resource type="Script" path="res://scripts/resources/pit_data.gd" id="3_0fmyl"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="4_me66m"]
+[ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_gnjc7"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_ln3fr"]
+
+[sub_resource type="Resource" id="Resource_na3sg"]
+script = ExtResource("2_q5d7c")
+id = &"t3_obs_1"
+x = 920.0
+width = 48.0
+height = 84.0
+visual = 1
+
+[sub_resource type="Resource" id="Resource_q5d7c"]
+script = ExtResource("2_q5d7c")
+id = &"t3_obs_2"
+x = 2320.0
+y = 72.0
+width = 52.0
+height = 92.0
+
+[sub_resource type="Resource" id="Resource_0fmyl"]
+script = ExtResource("2_q5d7c")
+id = &"t3_obs_3"
+x = 3240.0
+y = 72.0
+width = 48.0
+height = 88.0
+visual = 1
+
+[sub_resource type="Resource" id="Resource_me66m"]
+script = ExtResource("2_q5d7c")
+id = &"t3_obs_4"
+x = 4260.0
+y = 18.0
+width = 50.0
+height = 90.0
+
+[sub_resource type="Resource" id="Resource_gnjc7"]
+script = ExtResource("2_q5d7c")
+id = &"t3_obs_5"
+x = 5620.0
+y = 66.0
+width = 54.0
+height = 96.0
+visual = 1
+
+[sub_resource type="Resource" id="Resource_ln3fr"]
+script = ExtResource("2_q5d7c")
+id = &"t3_obs_6"
+x = 7080.0
+width = 52.0
+height = 94.0
+
+[sub_resource type="Resource" id="Resource_ef4nm"]
+script = ExtResource("3_0fmyl")
+id = &"t3_pit_1"
+x = 1240.0
+width = 235.0
+is_long = true
+
+[sub_resource type="Resource" id="Resource_bhd3n"]
+script = ExtResource("3_0fmyl")
+id = &"t3_pit_2"
+x = 2720.0
+width = 142.0
+base_y = 72.0
+
+[sub_resource type="Resource" id="Resource_3k4rx"]
+script = ExtResource("3_0fmyl")
+id = &"t3_pit_3"
+x = 4680.0
+width = 250.0
+base_y = 18.0
+is_long = true
+
+[sub_resource type="Resource" id="Resource_7i0c0"]
+script = ExtResource("3_0fmyl")
+id = &"t3_pit_4"
+x = 6020.0
+width = 138.0
+base_y = 66.0
+
+[sub_resource type="Resource" id="Resource_wymrq"]
+script = ExtResource("3_0fmyl")
+id = &"t3_pit_5"
+x = 7540.0
+width = 265.0
+is_long = true
+
+[sub_resource type="Resource" id="Resource_36yf5"]
+script = ExtResource("5_gnjc7")
+end_x = 1600.0
+
+[sub_resource type="Resource" id="Resource_ktk16"]
+script = ExtResource("5_gnjc7")
+start_x = 1600.0
+end_x = 2050.0
+end_y = 72.0
+
+[sub_resource type="Resource" id="Resource_mmbeh"]
+script = ExtResource("5_gnjc7")
+start_x = 2050.0
+end_x = 3600.0
+start_y = 72.0
+end_y = 72.0
+
+[sub_resource type="Resource" id="Resource_3ih0y"]
+script = ExtResource("5_gnjc7")
+start_x = 3600.0
+end_x = 3980.0
+start_y = 72.0
+end_y = 18.0
+
+[sub_resource type="Resource" id="Resource_jy2rg"]
+script = ExtResource("5_gnjc7")
+start_x = 3980.0
+end_x = 5200.0
+start_y = 18.0
+end_y = 18.0
+
+[sub_resource type="Resource" id="Resource_0pmak"]
+script = ExtResource("5_gnjc7")
+start_x = 5200.0
+end_x = 6400.0
+start_y = 66.0
+end_y = 66.0
+
+[sub_resource type="Resource" id="Resource_6e0li"]
+script = ExtResource("5_gnjc7")
+start_x = 6400.0
+end_x = 6780.0
+start_y = 66.0
+
+[sub_resource type="Resource" id="Resource_fnus7"]
+script = ExtResource("5_gnjc7")
+start_x = 6780.0
+end_x = 8800.0
+
+[resource]
+script = ExtResource("4_me66m")
+number = 3
+short_label = "Nivel 3 • Extremo"
+display_name = "Tierras Tóxicas • Nivel 3"
+subtitle = "Trampas encadenadas, cuestas y espaciado reducido"
+total_length = 8400.0
+finish = Vector2(8180, 0)
+terrain = Array[ExtResource("5_gnjc7")]([SubResource("Resource_36yf5"), SubResource("Resource_ktk16"), SubResource("Resource_mmbeh"), SubResource("Resource_3ih0y"), SubResource("Resource_jy2rg"), SubResource("Resource_0pmak"), SubResource("Resource_6e0li"), SubResource("Resource_fnus7")])
+obstacles = Array[ExtResource("2_q5d7c")]([SubResource("Resource_na3sg"), SubResource("Resource_q5d7c"), SubResource("Resource_0fmyl"), SubResource("Resource_me66m"), SubResource("Resource_gnjc7"), SubResource("Resource_ln3fr")])
+pits = Array[ExtResource("3_0fmyl")]([SubResource("Resource_ef4nm"), SubResource("Resource_bhd3n"), SubResource("Resource_3k4rx"), SubResource("Resource_7i0c0"), SubResource("Resource_wymrq")])

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrcModelData" format=3]
+
+[ext_resource type="Resource" path="res://data/pieles/marron_tierra.tres" id="1_t7bp8"]
+[ext_resource type="Script" path="res://scripts/resources/orc_model_data.gd" id="2_j6wxy"]
+
+[resource]
+script = ExtResource("2_j6wxy")
+id = &"drekthar"
+display_name = "Drek'thar"
+role_title = "Chamán Salvaje"
+description = "Cuernos rituales en la frente y pintura mística de guerra"
+default_skin = ExtResource("1_t7bp8")
+war_paint = Color(0.36862746, 0.20784314, 0.69411767, 1)
+eye = Color(0.3019608, 0.8156863, 0.88235295, 1)

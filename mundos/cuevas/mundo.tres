@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WorldData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_cb33j"]
+[ext_resource type="Resource" path="res://mundos/cuevas/niveles/nivel_01.tres" id="2_3m5qd"]
+[ext_resource type="Resource" path="res://mundos/cuevas/niveles/nivel_02.tres" id="3_hhtcx"]
+[ext_resource type="Resource" path="res://mundos/cuevas/niveles/nivel_03.tres" id="4_2fccl"]
+[ext_resource type="Script" path="res://scripts/resources/world_data.gd" id="5_u0hor"]
+
+[resource]
+script = ExtResource("5_u0hor")
+id = &"cuevas"
+display_name = "Cuevas"
+subtitle = "3 niveles • Estalagmitas, terreno multinivel y techos letales"
+levels = Array[ExtResource("1_cb33j")]([ExtResource("2_3m5qd"), ExtResource("3_hhtcx"), ExtResource("4_2fccl")])

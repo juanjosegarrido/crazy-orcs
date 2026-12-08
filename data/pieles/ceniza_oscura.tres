@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skin_data.gd" id="1_lew22"]
+
+[resource]
+script = ExtResource("1_lew22")
+id = &"ceniza_oscura"
+display_name = "Ceniza Oscura"
+base = Color(0.3254902, 0.36862746, 0.29411766, 1)
+shadow = Color(0.1764706, 0.20392157, 0.15686275, 1)
+highlight = Color(0.4392157, 0.49019608, 0.4, 1)

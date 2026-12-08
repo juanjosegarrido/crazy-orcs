@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ceiling_data.gd" id="1_he2n1"]
+[ext_resource type="Script" path="res://scripts/resources/obstacle_data.gd" id="2_7ft7x"]
+[ext_resource type="Script" path="res://scripts/resources/pit_data.gd" id="3_7tpec"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="4_ebmyl"]
+[ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_osomi"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_b2s07"]
+
+[sub_resource type="Resource" id="Resource_he2n1"]
+script = ExtResource("2_7ft7x")
+id = &"tut_obs_1"
+x = 1520.0
+width = 50.0
+height = 68.0
+
+[sub_resource type="Resource" id="Resource_7ft7x"]
+script = ExtResource("2_7ft7x")
+id = &"tut_obs_plateau"
+x = 5760.0
+y = 52.0
+width = 48.0
+height = 66.0
+visual = 1
+
+[sub_resource type="Resource" id="Resource_7tpec"]
+script = ExtResource("3_7tpec")
+id = &"tut_pit_short"
+x = 2670.0
+width = 122.0
+
+[sub_resource type="Resource" id="Resource_ebmyl"]
+script = ExtResource("3_7tpec")
+id = &"tut_pit_long"
+x = 3870.0
+width = 236.0
+is_long = true
+
+[sub_resource type="Resource" id="Resource_osomi"]
+script = ExtResource("5_osomi")
+end_x = 5200.0
+
+[sub_resource type="Resource" id="Resource_b2s07"]
+script = ExtResource("5_osomi")
+start_x = 5200.0
+end_x = 7200.0
+start_y = 52.0
+end_y = 52.0
+
+[sub_resource type="Resource" id="Resource_fj3np"]
+script = ExtResource("6_b2s07")
+id = &"tut_step_jump_obstacle"
+trigger_x = 1100.0
+title = "SALTO BÁSICO"
+message = "Toca la mitad derecha de la pantalla para saltar por encima del tronco."
+
+[sub_resource type="Resource" id="Resource_ef24a"]
+script = ExtResource("6_b2s07")
+id = &"tut_step_short_pit"
+trigger_x = 2250.0
+title = "FOSO CON PINCHOS"
+message = "¡Cuidado con el suelo! Un salto normal basta para cruzar este foso corto."
+
+[sub_resource type="Resource" id="Resource_a5m6s"]
+script = ExtResource("6_b2s07")
+id = &"tut_step_double_jump"
+trigger_x = 3450.0
+title = "DOBLE SALTO"
+message = "¡Foso largo! Pulsa de nuevo en el aire para encadenar un doble salto."
+
+[sub_resource type="Resource" id="Resource_t8fdc"]
+script = ExtResource("6_b2s07")
+id = &"tut_step_abrupt_step"
+trigger_x = 4780.0
+title = "SALTO ABRUPTO"
+message = "¡Escalón vertical en el terreno! Salta antes de llegar al muro o chocarás contra él."
+
+[resource]
+script = ExtResource("4_ebmyl")
+number = 1
+short_label = "Nivel 1 • Tutorial"
+display_name = "Tierras Tóxicas • Nivel 1"
+subtitle = "Introducción: obstáculo, foso corto, doble salto y escalón"
+total_length = 6800.0
+finish = Vector2(6400, 52)
+terrain = Array[ExtResource("5_osomi")]([SubResource("Resource_osomi"), SubResource("Resource_b2s07")])
+obstacles = Array[ExtResource("2_7ft7x")]([SubResource("Resource_he2n1"), SubResource("Resource_7ft7x")])
+pits = Array[ExtResource("3_7tpec")]([SubResource("Resource_7tpec"), SubResource("Resource_ebmyl")])
+tutorial = Array[ExtResource("6_b2s07")]([SubResource("Resource_fj3np"), SubResource("Resource_ef24a"), SubResource("Resource_a5m6s"), SubResource("Resource_t8fdc")])

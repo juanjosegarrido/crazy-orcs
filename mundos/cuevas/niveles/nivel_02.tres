@@ -1,0 +1,146 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ceiling_data.gd" id="1_oah2r"]
+[ext_resource type="Script" path="res://scripts/resources/obstacle_data.gd" id="2_b8n2w"]
+[ext_resource type="Script" path="res://scripts/resources/pit_data.gd" id="3_u1o4o"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="4_v7yyx"]
+[ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_f0og3"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_tk06i"]
+
+[sub_resource type="Resource" id="Resource_oah2r"]
+script = ExtResource("1_oah2r")
+id = &"c2_ceil_1"
+start_x = 680.0
+end_x = 2400.0
+ceiling_y = 264.0
+stalactite_height = 32.0
+
+[sub_resource type="Resource" id="Resource_b8n2w"]
+script = ExtResource("1_oah2r")
+id = &"c2_ceil_2"
+start_x = 2980.0
+end_x = 3620.0
+ceiling_y = 252.0
+stalactite_height = 34.0
+
+[sub_resource type="Resource" id="Resource_u1o4o"]
+script = ExtResource("1_oah2r")
+id = &"c2_ceil_3"
+start_x = 4220.0
+end_x = 6180.0
+ceiling_y = 244.0
+stalactite_height = 32.0
+
+[sub_resource type="Resource" id="Resource_v7yyx"]
+script = ExtResource("1_oah2r")
+id = &"c2_ceil_4"
+start_x = 6800.0
+end_x = 8260.0
+ceiling_y = 240.0
+stalactite_height = 32.0
+
+[sub_resource type="Resource" id="Resource_f0og3"]
+script = ExtResource("2_b8n2w")
+id = &"c2_obs_1"
+x = 940.0
+width = 50.0
+height = 74.0
+visual = 2
+
+[sub_resource type="Resource" id="Resource_tk06i"]
+script = ExtResource("2_b8n2w")
+id = &"c2_obs_2"
+x = 2020.0
+width = 52.0
+height = 78.0
+visual = 3
+
+[sub_resource type="Resource" id="Resource_6buos"]
+script = ExtResource("2_b8n2w")
+id = &"c2_obs_3"
+x = 3180.0
+width = 54.0
+height = 76.0
+visual = 2
+
+[sub_resource type="Resource" id="Resource_h032v"]
+script = ExtResource("2_b8n2w")
+id = &"c2_obs_4"
+x = 4420.0
+width = 54.0
+height = 82.0
+visual = 3
+
+[sub_resource type="Resource" id="Resource_0ve8v"]
+script = ExtResource("2_b8n2w")
+id = &"c2_obs_5"
+x = 5760.0
+width = 56.0
+height = 78.0
+visual = 2
+
+[sub_resource type="Resource" id="Resource_ur23k"]
+script = ExtResource("2_b8n2w")
+id = &"c2_obs_6"
+x = 6960.0
+width = 54.0
+height = 76.0
+visual = 3
+
+[sub_resource type="Resource" id="Resource_0m6ia"]
+script = ExtResource("2_b8n2w")
+id = &"c2_obs_7"
+x = 7880.0
+width = 56.0
+height = 80.0
+visual = 2
+
+[sub_resource type="Resource" id="Resource_shewr"]
+script = ExtResource("3_u1o4o")
+id = &"c2_pit_1"
+x = 1460.0
+width = 138.0
+
+[sub_resource type="Resource" id="Resource_nydi0"]
+script = ExtResource("3_u1o4o")
+id = &"c2_pit_2"
+x = 2580.0
+width = 236.0
+is_long = true
+
+[sub_resource type="Resource" id="Resource_r6iam"]
+script = ExtResource("3_u1o4o")
+id = &"c2_pit_3"
+x = 3780.0
+width = 240.0
+is_long = true
+
+[sub_resource type="Resource" id="Resource_ithxi"]
+script = ExtResource("3_u1o4o")
+id = &"c2_pit_4"
+x = 5120.0
+width = 142.0
+
+[sub_resource type="Resource" id="Resource_dnmnx"]
+script = ExtResource("3_u1o4o")
+id = &"c2_pit_5"
+x = 6360.0
+width = 245.0
+is_long = true
+
+[sub_resource type="Resource" id="Resource_cn42n"]
+script = ExtResource("5_f0og3")
+end_x = 9000.0
+
+[resource]
+script = ExtResource("4_v7yyx")
+number = 2
+short_label = "Nivel 2 • Abismo"
+display_name = "Cuevas • Nivel 2"
+subtitle = "Túneles bajos y opresivos de máxima tensión"
+total_length = 8600.0
+finish = Vector2(8380, 0)
+terrain = Array[ExtResource("5_f0og3")]([SubResource("Resource_cn42n")])
+obstacles = Array[ExtResource("2_b8n2w")]([SubResource("Resource_f0og3"), SubResource("Resource_tk06i"), SubResource("Resource_6buos"), SubResource("Resource_h032v"), SubResource("Resource_0ve8v"), SubResource("Resource_ur23k"), SubResource("Resource_0m6ia")])
+pits = Array[ExtResource("3_u1o4o")]([SubResource("Resource_shewr"), SubResource("Resource_nydi0"), SubResource("Resource_r6iam"), SubResource("Resource_ithxi"), SubResource("Resource_dnmnx")])
+ceilings = Array[ExtResource("1_oah2r")]([SubResource("Resource_oah2r"), SubResource("Resource_b8n2w"), SubResource("Resource_u1o4o"), SubResource("Resource_v7yyx")])

@@ -4,23 +4,35 @@ Juego de plataformas 2D para Android hecho con **Godot 4** (GDScript). En desarr
 
 ## El juego
 
-Un orco avanza por niveles de **desplazamiento continuo** llenos de obstáculos. El estilo es el de los plataformas clásicos, pero más **frenético**: el ritmo no para y hay que reaccionar rápido.
+Un orco atraviesa niveles llenos de peligros con **desplazamiento automático**: corre solo a velocidad constante, como en un runner, y el jugador solo decide cuándo saltar. El estilo es el de los plataformas clásicos, pero más **frenético**: el ritmo no para y hay que reaccionar rápido.
 
-- **Escenarios:** el juego tendrá varios escenarios, cada uno con sus propios niveles. *(Pendiente: qué escenarios, cuántos y en qué orden.)*
-- **Salto:** el orco siempre puede saltar, en todos los niveles.
-- **Habilidad extra:** en cada escenario el orco tiene una habilidad adicional ligada a las características de ese escenario. *(Pendiente: definir cada habilidad.)*
+Se está migrando desde una versión anterior en Kotlin (`kotlin-original/`). El vocabulario y las reglas están en [`CONTEXT.md`](CONTEXT.md), y lo que se conserva, mejora o descarta, en [`docs/paridad.md`](docs/paridad.md).
+
+- **Mundos:** los niveles se agrupan en **Mundos**, cada uno con su aspecto y sus propios peligros. Dentro de un Mundo, los niveles se desbloquean en orden; los Mundos no se bloquean entre sí.
+- **Salto:** el orco siempre puede saltar, en todos los niveles, tocando la mitad derecha de la pantalla. En el aire puede encadenar un doble salto.
+- **Vidas:** 5 por partida. Al tocar un peligro, el nivel vuelve a la salida y arranca tras una cuenta atrás; sin vidas, Game Over.
+- **Habilidad extra:** cada Mundo dará al orco una habilidad adicional ligada a sus características, que se usará con la mitad izquierda de la pantalla. *(Pendiente: definir cada habilidad, después de la migración.)*
+
+### Mundos y niveles
+
+| Mundo | Nivel | Nombre | Qué introduce |
+| --- | --- | --- | --- |
+| Tierras Tóxicas | 1 | Tutorial | Obstáculo, foso corto, doble salto y escalón, con avisos de tutorial |
+| Tierras Tóxicas | 2 | Estándar | Troncos, piedras y fosos cortos y largos |
+| Tierras Tóxicas | 3 | Extremo | Trampas encadenadas, cuestas y poco espacio entre peligros |
+| Tierras Tóxicas | 4 | Colosos | Obstáculos gigantes que exigen doble salto |
+| Cuevas | 1 | Galerías | Techos con estalactitas y estalagmitas |
+| Cuevas | 2 | Abismo | Techos bajos |
+| Cuevas | 3 | Sima Profunda | Terreno multinivel con caídas bajo techo |
 
 ### Pendiente de decidir
 
-1. Escenarios: lista, temática y orden.
-2. Habilidad extra de cada escenario.
-3. Número de niveles por escenario y curva de dificultad.
-4. Desplazamiento: ¿automático (el orco avanza solo, tipo runner) o controlado por el jugador con la cámara siempre avanzando?
-5. Controles táctiles (botones en pantalla, zonas de toque, gestos).
-6. Qué pasa al fallar (vidas, reinicio del nivel, puntos de control).
-7. Estilo artístico (pixel art u otro) y resolución base.
-8. Nombre de paquete definitivo para Android (`com.<tu_estudio>.crazyorcs`). No se puede usar `com.example`; tras la primera subida a Play queda fijo.
-9. Framework de tests: GUT o GdUnit4 (solo uno).
+1. Habilidad extra de cada Mundo.
+2. Estilo artístico definitivo: de momento se porta el dibujo por código de la versión Kotlin; los sprites, después.
+3. Nombre de paquete definitivo para Android (`com.<tu_estudio>.crazyorcs`). No se puede usar `com.example`; tras la primera subida a Play queda fijo.
+4. Enemigos móviles: idea sin diseñar, fuera de la migración.
+
+Ya decidido: desplazamiento automático, controles táctiles (mitad derecha para saltar, izquierda reservada para la habilidad), vidas con reinicio del nivel y framework de tests **GUT**.
 
 ## Requisitos
 
@@ -37,17 +49,19 @@ Un orco avanza por niveles de **desplazamiento continuo** llenos de obstáculos.
 ```
 project.godot        Configuración del proyecto (renderizador Compatibility, apaisado)
 scenes/              Escenas reutilizables
-  main.tscn          Escena de arranque (vacía por ahora)
-  player/            El orco
-  obstacles/         Obstáculos comunes a varios escenarios
-  ui/                Menús y HUD
-  common/            Piezas compartidas (cámara, transiciones...)
-scenarios/           Un subdirectorio por escenario, con sus niveles y su habilidad (ver scenarios/README.md)
+  ui/splash.tscn     Escena de arranque (carga el catálogo y abre el menú)
+  game/              Partida (game.tscn) y vista del Nivel
+  player/            Vista del orco
+  ui/                Splash, menús, HUD y overlays
+mundos/              Un subdirectorio por Mundo, con sus niveles (ver mundos/README.md)
+data/                Catálogo, GameConfig, modelos de orco y pieles (.tres)
 scripts/
   core/              Lógica pura sin nodos (RefCounted): la que cubren los tests
-  autoload/          Singletons globales (pocos y con propósito claro)
+  autoload/          SaveManager, GameState y SceneRouter
   resources/         Definiciones de Resource (class_name) para datos
-  player/            Scripts del orco
+  game/              Scripts de la escena de Partida
+  render/            Dibujo por código (portado de GameRenderer.kt)
+  ui/                Scripts de pantallas
 assets/              Sprites, audio y fuentes compartidos
 ui/theme.tres        Única fuente de verdad visual (documentada en ui/DESIGN.md)
 prototypes/          Escenas desechables para probar ideas

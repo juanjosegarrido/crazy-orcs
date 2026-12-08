@@ -5,10 +5,15 @@
 [ext_resource type="PackedScene" path="res://scenes/player/orc.tscn" id="3"]
 [ext_resource type="Script" path="res://scripts/game/camera_rig.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/game/touch_zones.gd" id="5"]
-
 [ext_resource type="Script" path="res://scripts/game/backdrop_view.gd" id="6"]
-
 [ext_resource type="Script" path="res://scripts/game/tap_feedback.gd" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/overlays/ready_panel.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/overlays/countdown.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/ui/overlays/pause_panel.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/ui/overlays/tutorial_panel.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/ui/overlays/finished_panel.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/ui/overlays/game_over_panel.tscn" id="14"]
 
 [node name="Game" type="Node"]
 script = ExtResource("1")
@@ -49,9 +54,28 @@ script = ExtResource("5")
 unique_name_in_owner = true
 script = ExtResource("7")
 
-[node name="DebugLabel" type="Label" parent="UI"]
+[node name="HUD" parent="UI" instance=ExtResource("8")]
 unique_name_in_owner = true
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 600.0
-offset_bottom = 40.0
+
+[node name="ReadyPanel" parent="UI" instance=ExtResource("9")]
+unique_name_in_owner = true
+
+[node name="Countdown" parent="UI" instance=ExtResource("10")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PausePanel" parent="UI" instance=ExtResource("11")]
+unique_name_in_owner = true
+visible = false
+
+[node name="TutorialPanel" parent="UI" instance=ExtResource("12")]
+unique_name_in_owner = true
+visible = false
+
+[node name="FinishedPanel" parent="UI" instance=ExtResource("13")]
+unique_name_in_owner = true
+visible = false
+
+[node name="GameOverPanel" parent="UI" instance=ExtResource("14")]
+unique_name_in_owner = true
+visible = false

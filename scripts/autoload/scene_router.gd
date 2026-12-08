@@ -14,6 +14,8 @@ var quit_callable: Callable = func() -> void: get_tree().quit()
 
 var _stack: Array[Node] = []
 var _quit_requested := false
+## Android entrega NOTIFICATION_WM_GO_BACK_REQUEST dos veces por pulsación: se cuenta una por fotograma.
+var _last_go_back_frame := -1
 
 
 func go_to(route: StringName, params := {}) -> void:
@@ -65,6 +67,7 @@ func clear() -> void:
 		s.queue_free()
 	_stack.clear()
 	_quit_requested = false
+	_last_go_back_frame = -1
 
 
 func _push(route: StringName, params: Dictionary) -> void:
@@ -79,6 +82,10 @@ func _push(route: StringName, params: Dictionary) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		var frame := Engine.get_process_frames()
+		if frame == _last_go_back_frame:
+			return
+		_last_go_back_frame = frame
 		back()
 
 

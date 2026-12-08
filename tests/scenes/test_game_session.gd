@@ -20,6 +20,10 @@ func after_each() -> void:
 	GameState.reload()
 
 
+func _start() -> void:
+	session.get_node("%ReadyPanel").start_pressed.emit()
+
+
 func test_defaults_to_toxic_1() -> void:
 	assert_eq(session.sim.level.display_name, "Tierras Tóxicas • Nivel 1")
 
@@ -31,21 +35,26 @@ func test_setup_selects_level() -> void:
 	assert_eq(other.sim.level.display_name, "Cuevas • Nivel 2")
 
 
-func test_first_tap_starts_then_jumps() -> void:
+func test_tap_in_ready_does_not_start() -> void:  # en Kotlin solo arranca el botón Start
 	session.on_tap(&"jump")
+	assert_eq(session.sim.phase, P.READY)
+
+
+func test_start_then_tap_jumps() -> void:
+	_start()
 	assert_eq(session.sim.phase, P.PLAYING)
 	session.on_tap(&"jump")
 	assert_eq(session.sim.orc.vy, 960.0)
 
 
 func test_ability_tap_does_not_jump() -> void:
-	session.on_tap(&"jump")
+	_start()
 	session.on_tap(&"ability")
 	assert_eq(session.sim.orc.vy, 0.0)
 
 
 func test_tap_that_dismisses_tutorial_does_not_jump() -> void:
-	session.on_tap(&"jump")
+	_start()
 	while session.sim.phase == P.PLAYING:
 		session._physics_process(1.0 / 60.0)
 	assert_eq(session.sim.phase, P.TUTORIAL_PAUSED)
@@ -54,7 +63,7 @@ func test_tap_that_dismisses_tutorial_does_not_jump() -> void:
 
 
 func test_finished_marks_level_completed() -> void:
-	session.on_tap(&"jump")
+	_start()
 	session.sim.orc.x = 6300.0
 	session.sim.orc.y = 52.0
 	for i in 120:
@@ -67,14 +76,20 @@ func test_finished_marks_level_completed() -> void:
 
 func test_handle_back_pauses_and_resumes() -> void:
 	assert_false(session.handle_back())  # READY: el router vuelve al selector
-	session.on_tap(&"jump")
+	_start()
 	assert_true(session.handle_back())
 	assert_eq(session.sim.phase, P.PAUSED)
 	assert_true(session.handle_back())
 	assert_eq(session.sim.phase, P.PLAYING)
 
 
+func test_hud_pause_button_pauses() -> void:
+	_start()
+	session.get_node("%HUD").pause_pressed.emit()
+	assert_eq(session.sim.phase, P.PAUSED)
+
+
 func test_app_paused_pauses_run() -> void:
-	session.on_tap(&"jump")
+	_start()
 	session._notification(NOTIFICATION_APPLICATION_PAUSED)
 	assert_eq(session.sim.phase, P.PAUSED)

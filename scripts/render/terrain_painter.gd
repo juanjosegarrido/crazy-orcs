@@ -21,7 +21,7 @@ static func draw(c: CanvasItem, level: LevelData, from_x: float, to_x: float, wo
 		segs = [flat]
 	for i in segs.size():
 		var s := segs[i]
-		var left := minf(s.start_x, -40.0) if i == 0 else s.start_x
+		var left := segment_left(i, s, from_x)
 		if s.end_x < from_x or left > to_x:
 			continue
 		var a := WorldSpace.to_view(Vector2(left, s.start_y))
@@ -75,3 +75,10 @@ static func _draw_pit(c: CanvasItem, p: PitData) -> void:
 		c.draw_colored_polygon(PackedVector2Array([Vector2(tip_x, bottom), Vector2(tip_x, tip_y), Vector2(base_x + w, bottom)]), Palette.IRON_DARK)
 		c.draw_colored_polygon(PackedVector2Array([Vector2(tip_x - w * 0.14, tip_y + p.spike_height * 0.28), Vector2(tip_x, tip_y),
 			Vector2(tip_x + w * 0.14, tip_y + p.spike_height * 0.28)]), Palette.CRIMSON_DANGER)
+
+
+## Borde izquierdo con el que se dibuja un Tramo: el primero se estira hasta el borde visible.
+static func segment_left(index: int, s: TerrainSegmentData, from_x: float) -> float:
+	if index != 0:
+		return s.start_x
+	return minf(s.start_x, from_x) if is_finite(from_x) else s.start_x - 2000.0

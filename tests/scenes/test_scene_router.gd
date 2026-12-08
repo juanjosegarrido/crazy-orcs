@@ -82,3 +82,21 @@ func test_go_back_notification_calls_back() -> void:
 func test_navigated_signal() -> void:
 	SceneRouter.go_to(&"a", {"x": 1})
 	assert_signal_emitted_with_parameters(SceneRouter, "navigated", [&"a", {"x": 1}])
+
+
+func test_duplicate_go_back_in_same_frame_counts_once() -> void:
+	# Android entrega NOTIFICATION_WM_GO_BACK_REQUEST dos veces por pulsación (visto en el emulador).
+	SceneRouter.go_to(&"a")
+	SceneRouter.go_to(&"b")
+	SceneRouter._notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	SceneRouter._notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	assert_eq([SceneRouter.depth(), quits], [1, 0])
+
+
+func test_go_back_in_later_frame_counts_again() -> void:
+	SceneRouter.go_to(&"a")
+	SceneRouter.go_to(&"b")
+	SceneRouter._notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	await wait_process_frames(1)
+	SceneRouter._notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	assert_eq(quits, 1)

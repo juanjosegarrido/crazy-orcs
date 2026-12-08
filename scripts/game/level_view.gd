@@ -5,6 +5,7 @@ extends Node2D
 var _level: LevelData
 var _world_id: StringName
 var _view := Rect2()
+var _config: GameConfig = GameConfig.new()
 
 
 ## Rango de x de mundo que hay que dibujar para una vista dada.
@@ -28,10 +29,8 @@ func _draw() -> void:
 		return
 	var r := visible_range(_view) if _view.size.x > 0.0 else Vector2(-INF, INF)
 	TerrainPainter.draw(self, _level, r.x, r.y, _world_id)
-	# Provisional hasta la Tarea 20: Obstáculos, Techos y Meta como rectángulos.
 	for o: ObstacleData in _level.obstacles:
-		draw_rect(WorldSpace.rect_to_view(o.x, o.y, o.width, o.height), Color(0.45, 0.28, 0.14))
-	for c: CeilingData in _level.ceilings:
-		draw_rect(WorldSpace.rect_to_view(c.start_x, c.ceiling_y - c.stalactite_height, c.end_x - c.start_x, 600),
-			Color(0.13, 0.15, 0.2))
-	draw_rect(WorldSpace.rect_to_view(_level.finish.x, _level.finish.y, 36, 150), Color(0.92, 0.82, 0.48))
+		if o.x + o.width >= r.x and o.x <= r.y:
+			ObstaclePainter.draw(self, o)
+	FinishPainter.draw(self, _level.finish, _config)
+	CeilingPainter.draw(self, _level.ceilings, r.x, r.y)

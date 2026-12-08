@@ -4,6 +4,6 @@ La versión Kotlin (`kotlin-original/`) es la referencia de lo que el juego hace
 
 ## Consecuencias
 
-- **Y invertida.** En Kotlin la Y crece hacia arriba (suelo en 0, saltar suma velocidad y la gravedad es negativa); en Godot crece hacia abajo. Todas las coordenadas de niveles, velocidades y gravedad cambian de signo al pasarlas. Es el error más probable de la migración y lo vigilan los tests portados.
+- ~~**Y invertida.** Todas las coordenadas de niveles, velocidades y gravedad cambian de signo al pasarlas.~~ **Sustituido por el ADR 0003**: la lógica y los datos conservan la Y hacia arriba de Kotlin y solo la vista la invierte.
 - **No se migran partidas.** El juego Kotlin no se ha publicado, así que no hay jugadores con progreso en `SharedPreferences`. El guardado de Godot se diseña desde cero en `user://` con `save_version`, sin leer el formato antiguo.
 - `kotlin-original/` se conserva hasta comprobar la paridad; después se retira del repositorio y queda en una etiqueta de git.

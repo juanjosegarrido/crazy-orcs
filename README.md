@@ -50,16 +50,18 @@ Ya decidido: desplazamiento automático, controles táctiles (mitad derecha para
 project.godot        Configuración del proyecto (renderizador Compatibility, apaisado)
 scenes/              Escenas reutilizables
   main.tscn          Escena de arranque (vacía por ahora)
-  player/            El orco
-  obstacles/         Obstáculos comunes a varios escenarios
-  ui/                Menús y HUD
-  common/            Piezas compartidas (cámara, transiciones...)
-scenarios/           Un subdirectorio por Mundo, con sus niveles y su habilidad (ver scenarios/README.md; se renombra a mundos/ en el paso 4)
+  game/              Partida (game.tscn) y vista del Nivel
+  player/            Vista del orco
+  ui/                Splash, menús, HUD y overlays
+mundos/              Un subdirectorio por Mundo, con sus niveles (ver mundos/README.md)
+data/                Catálogo, GameConfig, modelos de orco y pieles (.tres)
 scripts/
   core/              Lógica pura sin nodos (RefCounted): la que cubren los tests
-  autoload/          Singletons globales (pocos y con propósito claro)
+  autoload/          SaveManager, GameState y SceneRouter
   resources/         Definiciones de Resource (class_name) para datos
-  player/            Scripts del orco
+  game/              Scripts de la escena de Partida
+  render/            Dibujo por código (portado de GameRenderer.kt)
+  ui/                Scripts de pantallas
 assets/              Sprites, audio y fuentes compartidos
 ui/theme.tres        Única fuente de verdad visual (documentada en ui/DESIGN.md)
 prototypes/          Escenas desechables para probar ideas

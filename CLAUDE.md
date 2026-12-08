@@ -10,17 +10,19 @@ Plataformas 2D para Android, de desplazamiento continuo y frenético. Descripci�
 
 ## Reglas del juego que el código debe respetar
 
-1. El **salto** es común a todos los niveles y vive en el jugador.
-2. Cada **escenario** aporta una **habilidad extra** que el jugador recibe al cargar el nivel. No cablees habilidades en el jugador.
-3. No inventes escenarios, habilidades ni niveles: si algo no está en `README.md` o `docs/`, pregunta.
+1. El **salto** es común a todos los niveles y vive en la lógica del Orco (`OrcPhysics`, dentro de `RunSimulation`).
+2. Cada **Mundo** aporta una **habilidad extra** que el Orco recibe al cargar el nivel (desde su `WorldData`). No cablees habilidades en el Orco.
+3. No inventes Mundos, habilidades ni niveles: si algo no está en `README.md` o `docs/`, pregunta.
+4. Vocabulario: el de `CONTEXT.md` (Mundo, Nivel, Orco, Peligro…). La arquitectura está en `docs/arquitectura.md`.
 
 ## Dónde va cada cosa
 
 - Escenas pequeñas y compuestas, comunicadas por **señales**. Nada de `get_node("../../X")`.
 - Lógica pura (física de salto calculada, reglas, puntuación, guardado) en `scripts/core/` como `RefCounted`, sin nodos.
-- Datos (escenarios, niveles, obstáculos) como `Resource` con `class_name` en `scripts/resources/`, guardados en `.tres`.
-- Pocos autoloads, en `scripts/autoload/`. Pregunta antes de crear uno nuevo.
-- Escenarios y niveles en `scenarios/<nombre>/` (ver `scenarios/README.md`).
+- Datos (Mundos, niveles, modelos, pieles) como `Resource` con `class_name` en `scripts/resources/`, guardados en `.tres` y referenciados desde `data/catalogo.tres`.
+- Solo tres autoloads, en `scripts/autoload/`: `SaveManager`, `GameState` y `SceneRouter`. Pregunta antes de crear otro.
+- Mundos y niveles en `mundos/<id>/` (ver `mundos/README.md`).
+- **Coordenadas**: la lógica y los `.tres` usan la Y hacia arriba (unidades de Kotlin). Solo `WorldSpace.to_view()` la invierte para dibujar (ADR 0003).
 - Prototipos desechables en `prototypes/`. Lo que se valide se reescribe con plan y tests; no se promociona tal cual.
 - Física en `_physics_process`, nunca en `_process`. Sin `print()` en bucles.
 - Guardado en `user://` con `save_version`. Si cambia el formato: sube `save_version`, añade migración y un guardado de ejemplo en `tests/fixtures/saves/`.

@@ -43,14 +43,14 @@ Navegación: Menú → Avatar (y vuelta) · Menú → Selector de niveles del mu
 - **Escala**: Kotlin no dibuja 1:1, sino que muestra siempre 600 u de alto (`escala = alto / 600`), con el suelo al 81 % del alto y el orco al 17 % del ancho.
 - **Botón Atrás de Android**: en la partida vuelve al selector de niveles sin confirmación (el botón "Menú" va al menú principal); en avatar y selector, al menú; en el menú, cierra la app.
 
-⚠️ En Kotlin la **Y crece hacia arriba** (suelo en 0, saltar suma). En Godot la Y crece hacia abajo. Hay que invertirla al pasar datos y física.
+⚠️ En Kotlin la **Y crece hacia arriba** (suelo en 0, saltar suma). En Godot la Y crece hacia abajo. La lógica y los datos conservan la Y de Kotlin y solo la vista la invierte (ADR 0003).
 
 ### Contenido
 
-- **Mundos (escenarios)**: Tierras Tóxicas (4 niveles: Tutorial, Estándar, Extremo, Colosos) y Cuevas (3 niveles: Galerías, Abismo, Sima Profunda). Niveles hechos a mano en `LevelGenerator.kt` con coordenadas exactas.
+- **Mundos**: Tierras Tóxicas (4 niveles: Tutorial, Estándar, Extremo, Colosos) y Cuevas (3 niveles: Galerías, Abismo, Sima Profunda). Niveles hechos a mano en `LevelGenerator.kt` con coordenadas exactas.
 - **Orcos**: 4 modelos (Grimjaw Señor de Guerra, Kragor Corsario Tuerto, Drek'thar Chamán Salvaje, Vorgath Coloso de Hierro) con piel por defecto, pintura de guerra y color de ojos.
 - **Pieles**: 6 colores (Verde Clásico, Marrón Tierra, Cobrizo, Ceniza Oscura, Ácido Tóxico, Carmesí), elegibles por modelo.
-- **Habilidad extra por escenario**: **no existe en Kotlin**. Se diseña después de la paridad.
+- **Habilidad extra por Mundo**: **no existe en Kotlin**. Se diseña después de la paridad.
 
 ### Guardado (`GameProgressRepository`)
 
@@ -73,7 +73,7 @@ Resueltas en el paso 2 (detalle y resto de decisiones en `docs/paridad.md`):
 1. Pantalla "Hola Mundo": **se descarta**.
 2. Arte: **se porta el dibujo por código a `_draw()`**; los sprites, después y por separado.
 3. Framework de tests: **GUT**.
-4. Escala: mundo en unidades Kotlin (1 u = 1 px en los datos, solo con la Y invertida), `Camera2D` con zoom 1,2 (720 / 600), orco anclado al 17 % del ancho y suelo al 81 % del alto. Se ajusta tras el prototipo.
+4. Escala: mundo en unidades Kotlin (1 u = 1 px; los datos conservan la Y hacia arriba y solo la vista la invierte, ADR 0003), `Camera2D` con zoom 1,2 (720 / 600), orco anclado al 17 % del ancho y suelo al 81 % del alto. Se ajusta tras el prototipo.
 5. Datos de niveles: **`Resource` `.tres`**.
 
 ---
@@ -140,7 +140,7 @@ Rama nueva: `git checkout -b migracion/02-prototipo`.
 
 ```
 Usa la skill prototype.
-En prototypes/movimiento/ crea una escena desechable con el orco como rectángulo de 44x52 avanzando solo a 390 px/s, gravedad, salto 960 y doble salto 880 (Y invertida respecto a Kotlin), suelo plano, un tronco, un foso corto y un escalón, y cámara que le sigue.
+En prototypes/movimiento/ crea una escena desechable con el orco como rectángulo de 44x52 avanzando solo a 390 px/s, gravedad, salto 960 y doble salto 880 (física con la Y hacia arriba como en Kotlin e inversión solo al dibujar, ADR 0003), suelo plano, un tronco, un foso corto y un escalón, y cámara que le sigue.
 Salto con toque en la mitad derecha de la pantalla y con la barra espaciadora.
 Usa los valores de GameConfig de kotlin-original. Configúrala como escena principal temporal para probarla en el emulador.
 ```
@@ -177,7 +177,7 @@ Lanza los tests en headless tras cada tarea y haz commit por tarea.
 Para H3 (7 niveles independientes) puedes usar en su lugar:
 
 ```
-Usa la skill superpowers:subagent-driven-development para el hito H3 de docs/plans/migracion.md: un subagente por nivel, cada uno pasa los datos de LevelGenerator.kt a scenarios/<mundo>/levels/<nivel>.tres con la Y invertida y su test de que el nivel existe y tiene meta alcanzable.
+Usa la skill superpowers:subagent-driven-development para el hito H3 de docs/plans/migracion.md: un subagente por nivel, cada uno pasa los datos de LevelGenerator.kt a mundos/<mundo>/niveles/nivel_NN.tres con las coordenadas tal cual (Y hacia arriba, ADR 0003) y su test de que el nivel existe y tiene meta alcanzable.
 ```
 
 **7b. Prueba en el emulador o en tu móvil** (paso tuyo): exporta "Android APK debug" e instálalo con `adb install -r build\crazy-orcs-debug.apk`.
@@ -245,12 +245,12 @@ Cuando todo esté en verde y lo hayas jugado en el móvil:
 
 ```
 /handoff
-Resume el estado del juego tras la migración para la próxima sesión: qué hay, qué se decidió y qué queda (icono, sprites, habilidades por escenario).
+Resume el estado del juego tras la migración para la próxima sesión: qué hay, qué se decidió y qué queda (sprites, habilidades por Mundo, icono de 512 px para Play).
 ```
 
 ### Después de la migración
 
-- **Habilidad extra por escenario** (lo nuevo del README): cadena D del mapa, empezando por `superpowers:brainstorming`.
+- **Habilidad extra por Mundo** (lo nuevo del README): cadena D del mapa, empezando por `superpowers:brainstorming`.
 - **Icono** del juego (lo exige Google Play).
 - **Sprites** en lugar del dibujo por código, si lo decides en el paso 2.
 
@@ -258,7 +258,7 @@ Resume el estado del juego tras la migración para la próxima sesión: qué hay
 
 ## Riesgos
 
-1. **Física con la Y invertida**: es el error más probable. Los tests portados del Kotlin lo detectan; no te saltes el "test primero".
+1. **Física con la Y invertida**: era el error más probable. El ADR 0003 lo reduce a una sola función (`WorldSpace.to_view`) con su test; los tests portados de Kotlin vigilan el resto. No te saltes el "test primero".
 2. **Dibujo por código**: portar 1.387 líneas de `GameRenderer.kt` es mucho trabajo mecánico. Si decides ir a sprites, sáltate H4 y encarga el arte aparte.
 3. **Tacto en el móvil**: el emulador no reproduce bien la latencia táctil. Valida el paso 5 en un móvil real.
 4. **Editor de Godot abierto**: puede sobrescribir `.tscn` y `project.godot` que Claude acaba de editar. Cierra las escenas antes de cada hito.

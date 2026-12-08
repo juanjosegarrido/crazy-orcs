@@ -52,7 +52,7 @@ La columna **Comprobado** se rellena en los pasos 7c y 9 (test / a mano / falta)
 | Doble salto | 880 u/s, máximo 2 saltos, se repone al tocar suelo | Igual | Conservar |
 | Caer sin haber saltado | Conserva los 2 saltos, los dos de 880 (se puede salir de un Foso en el que ya has caído) | Sin ningún salto hasta tocar suelo: el Doble salto solo existe tras un Salto desde el suelo | Mejorar |
 | Mitad izquierda | No hace nada | Reservada para la Habilidad extra; acción `ability` vacía | Mejorar |
-| Gravedad | −3.400 u/s² | Igual (con el signo invertido) | Conservar |
+| Gravedad | −3.400 u/s² | Igual, con el mismo signo: la lógica usa la Y hacia arriba (ADR 0003) | Conservar |
 | Paso de física | Delta limitado a 0,05 s | Física en `_physics_process`; mantener el tope si el paso es variable | Conservar |
 | Cuestas | El Orco las sigue si el desnivel del paso es ≤ max(0,75·v·dt, 10) | Igual | Conservar |
 | Aterrizaje | Tolerancia de 9 u sobre el suelo; el pie delantero (−10 u) permite subir a un borde más alto | Igual | Conservar |
@@ -74,7 +74,7 @@ La columna **Comprobado** se rellena en los pasos 7c y 9 (test / a mano / falta)
 
 ## Niveles
 
-Todos con suelo base en y = 0 y el Terreno prolongado 400 u más allá de la longitud. Datos exactos en `LevelGenerator.kt`; se pasan a `.tres` (`Resource`) con la Y invertida.
+Todos con suelo base en y = 0 y el Terreno prolongado 400 u más allá de la longitud. Datos exactos en `LevelGenerator.kt`; se pasan a `mundos/<id>/niveles/nivel_NN.tres` (`LevelData`) tal cual, con la Y hacia arriba (ADR 0003).
 
 | Mundo | Nivel | Nombre | Longitud | Meta (x, y) | Obstáculos | Fosos (corto / largo) | Techos | Terreno | Avisos | Decisión |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -122,4 +122,4 @@ Subtítulos de Mundos y Niveles: se copian tal cual de `GameModels.kt` (`BiomeId
 
 ## Decisiones para el paso 4 (arquitectura)
 
-1. **Renombrar `scenarios/` a `mundos/`**, para alinearlo con el término **Mundo** de `CONTEXT.md`. En el mismo paso se cambia "escenario" por "Mundo" en `CLAUDE.md` (reglas del juego, "Dónde va cada cosa") y en `scenarios/README.md`, y los Resources de datos se llaman por Mundo (por ejemplo, `WorldData` en lugar de `BiomeData`).
+1. **Renombrar `scenarios/` a `mundos/`**, para alinearlo con el término **Mundo** de `CONTEXT.md`. **Hecho en el paso 4**: carpeta renombrada, "escenario" cambiado por "Mundo" en `CLAUDE.md` y en `mundos/README.md`, y el Resource se llama `WorldData` en lugar de `BiomeData` (ADR 0005, `docs/arquitectura.md`).

@@ -68,17 +68,24 @@ _Evitar_: scroll, desplazamiento manual
 Impulso hacia arriba que el jugador provoca tocando la mitad derecha de la pantalla. Desde el suelo es el salto simple; en el aire, el **Doble salto**.
 
 **Doble salto**:
-Segundo **Salto** encadenado en el aire, algo menos potente que el primero. No hay tercero: el contador se repone al tocar suelo.
+Segundo **Salto** encadenado en el aire tras un **Salto** desde el suelo, algo menos potente que el primero. No hay tercero: el contador se repone al tocar suelo. Sin un **Salto** inicial no hay **Doble salto**: si el **Orco** cae por un borde sin haber saltado, no puede saltar hasta tocar suelo.
 
 **Vidas**:
 Número de **Muertes** que la **Partida** aguanta antes de **Game Over**. Se empieza con cinco.
 
 **Muerte**:
-Momento en que el **Orco** toca un **Peligro**: pierde una **Vida**, sale despedido y, tras una breve animación, el **Nivel** vuelve a empezar desde la salida.
+Momento en que el **Orco** toca un **Peligro**: pierde una **Vida**, sale despedido y, tras una breve animación, el **Nivel** vuelve a empezar desde la salida con una **Cuenta atrás**.
 _Evitar_: daño, golpe
 
 **Game Over**:
-Fin de la **Partida** por **Muerte** sin **Vidas** restantes.
+Fin de la **Partida** por **Muerte** sin **Vidas** restantes. Muestra un panel con "Reintentar" y "Niveles".
+
+**Cuenta atrás**:
+3-2-1 breve con el **Orco** quieto en la salida tras una **Muerte**; al acabar, la **Carrera automática** arranca sola, sin pulsar Start.
+
+**Pausa**:
+**Fase de partida** que abre el jugador (botón de pausa o Atrás de Android) y que congela el juego con un panel: "Continuar", "Reintentar", "Niveles" y "Menú".
+_Evitar_: menú (a secas)
 
 **Meta**:
 Línea al final del **Nivel**; cruzarla detiene al **Orco** y deja el **Nivel** **Superado**.
@@ -89,7 +96,7 @@ Porcentaje del camino entre la salida y la **Meta** recorrido en la **Partida** 
 _Evitar_: progreso (reservado para el del jugador)
 
 **Fase de partida**:
-Momento en que se encuentra la **Partida**: **Preparado** (quieto hasta pulsar Start), en juego, **Pausa de tutorial**, muriendo, **Game Over** o **Nivel superado**.
+Momento en que se encuentra la **Partida**: **Preparado** (quieto hasta pulsar Start; solo al entrar en el **Nivel** y con "Reintentar"), **Cuenta atrás**, en juego, **Pausa**, **Pausa de tutorial**, muriendo, **Game Over** o **Nivel superado**.
 
 ### Terreno y peligros
 
@@ -104,7 +111,7 @@ Trozo del **Terreno** que es plano o una **Cuesta**.
 _Evitar_: rampa, pendiente
 
 **Escalón**:
-Subida vertical brusca entre dos **Tramos**; es un **Peligro**: chocar contra su pared mata, hay que saltarlo.
+Subida vertical brusca de más de 10 u entre dos **Tramos**; es un **Peligro**: chocar contra su pared mata, hay que saltarlo. Un desnivel de 10 u o menos se sube andando.
 _Evitar_: muro, pared
 
 **Caída**:
@@ -115,7 +122,7 @@ Cualquier cosa del **Nivel** que causa una **Muerte** al tocarla: **Obstáculo**
 _Evitar_: trampa, enemigo
 
 **Obstáculo**:
-**Peligro** sólido apoyado en el suelo que hay que saltar. Según el **Mundo** es tronco cortado o piedra musgosa (Tierras Tóxicas), o roca de cueva o estalagmita (Cuevas).
+**Peligro** sólido apoyado en el suelo que hay que saltar; no se puede pisar: tocarlo por cualquier lado, también por arriba, es una **Muerte**. Según el **Mundo** es tronco cortado o piedra musgosa (Tierras Tóxicas), o roca de cueva o estalagmita (Cuevas).
 _Evitar_: bloque, roca (a secas)
 
 **Obstáculo gigante**:
@@ -157,18 +164,19 @@ Capacidad adicional que cada **Mundo** dará al **Orco**, además del **Salto**.
 ## Reglas
 
 1. El **Orco** avanza siempre a la misma velocidad; el jugador solo decide cuándo **Saltar**.
-2. Solo hay **Salto** y **Doble salto**; tocar suelo repone ambos.
-3. Tocar cualquier **Peligro** es una **Muerte**. Las **Cuestas** y **Caídas** nunca matan; la pared de un **Escalón**, sí.
-4. Tras una **Muerte** con **Vidas** restantes, el **Nivel** se reinicia desde la salida conservando las **Vidas** que queden. Sin **Vidas**, **Game Over** y vuelta al menú principal.
-5. Cada **Partida** empieza con cinco **Vidas**; "Reintentar" tras **Superar** un **Nivel** también las repone.
+2. Solo hay **Salto** y **Doble salto**; tocar suelo repone ambos. El **Doble salto** solo existe tras un **Salto** desde el suelo: caer por un borde o entrar en un **Foso** sin haber saltado deja al **Orco** sin ningún salto hasta tocar suelo.
+3. Tocar cualquier **Peligro** es una **Muerte**. Las **Cuestas** y **Caídas** nunca matan; la pared de un **Escalón**, sí. Si en el mismo instante el **Orco** toca un **Peligro** y cruza la **Meta**, gana la **Muerte**.
+4. Tras una **Muerte** con **Vidas** restantes, el **Nivel** se reinicia desde la salida conservando las **Vidas** que queden y arranca solo tras la **Cuenta atrás**. Sin **Vidas**, **Game Over**.
+5. Cada **Partida** empieza con cinco **Vidas** en **Preparado**; "Reintentar" (tras **Superar** un **Nivel**, en **Game Over** o en la **Pausa**) empieza una **Partida** nueva.
 6. Cruzar la **Meta** detiene al **Orco**, marca el **Nivel** como **Superado** y ofrece: siguiente **Nivel** (si lo hay en el mismo **Mundo**), reintentar o volver a los niveles.
 7. Los **Niveles** se desbloquean en orden dentro de cada **Mundo**: el **Nivel** n está **Disponible** cuando el n−1 está **Superado**. El **Nivel** 1 de cada **Mundo** está siempre **Disponible**; los **Mundos** no se bloquean entre sí.
 8. **Superar** un **Nivel** ya **Superado** o anterior no cambia el **Progreso**.
 9. La **Preselección** es el siguiente **Nivel** **Disponible** del **Mundo** (el 1 si no hay ninguno **Superado**; el último si están todos **Superados**).
-10. Cada **Modelo** recuerda su propia **Piel**; cambiar de **Modelo** no cambia la **Piel** de los demás. Elegir una **Piel** convierte además ese **Modelo** en **Guerrero activo**.
-11. Cada **Aviso de tutorial** salta una sola vez por intento: tras una **Muerte**, el **Nivel** reinicia y los **Avisos** vuelven a aparecer.
+10. El **Guerrero activo** es el último **Modelo** elegido; la **Piel** se elige para el **Guerrero activo**. Cada **Modelo** recuerda su propia **Piel**: cambiar de **Modelo** no cambia la **Piel** de los demás.
+11. Cada **Aviso de tutorial** sale una sola vez por **Partida**, aunque el **Orco** muera y el **Nivel** se reinicie. En una **Partida** nueva vuelven a salir.
 12. Los **Techos** solo existen en Cuevas; los **Obstáculos** de cada **Mundo** son los suyos y no se mezclan.
-13. La pantalla va siempre en horizontal.
+13. La pantalla va siempre en horizontal. La mitad derecha **Salta**; la mitad izquierda queda reservada para la **Habilidad extra**.
+14. Botón Atrás de Android: en juego o en **Pausa de tutorial** abre la **Pausa**; en la **Pausa** la cierra; en **Preparado**, **Game Over** o **Nivel superado** vuelve al selector de niveles. Fuera de la **Partida**: en el selector y en la selección de **Avatar** vuelve al menú principal; en el menú principal sale del juego.
 
 ## Contenido actual
 
@@ -184,9 +192,4 @@ Capacidad adicional que cada **Mundo** dará al **Orco**, además del **Salto**.
 
 ## Preguntas abiertas
 
-1. **Game Over** no muestra pantalla propia: vuelve directamente al menú principal. ¿Se conserva o se añade una pantalla de **Game Over**?
-2. **Avisos de tutorial tras morir.** Al reiniciar el **Nivel** tras una **Muerte** vuelven a salir todos los **Avisos**. ¿Intencionado?
-3. **Botón "Menú" durante la Partida.** Sale al menú principal sin confirmación y se pierde la **Partida**. ¿Se conserva?
-4. **Mitad izquierda de la pantalla.** Hoy no hace nada. ¿Se reserva para la **Habilidad extra**?
-5. **Elegir Piel cambia el Guerrero activo** (regla 10). ¿Intencionado, o elegir una **Piel** de otro **Modelo** no debería cambiar el **Guerrero activo**?
-6. **Enemigos.** El código Kotlin tiene un hueco preparado para enemigos móviles que no usa ningún **Nivel**. No está en este glosario; ¿se descarta o es un plan futuro?
+Ninguna. Las decisiones tomadas frente al comportamiento de Kotlin (qué se conserva, qué se mejora y qué se descarta) están en `docs/paridad.md`.

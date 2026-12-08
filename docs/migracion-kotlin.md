@@ -21,7 +21,7 @@ Lo he sacado leyendo `kotlin-original/` (unas 6.100 líneas). Sirve de punto de 
 | Pantalla Kotlin | Qué hace | Destino en Godot |
 | --- | --- | --- |
 | `SplashScreen` | Logo "Crazy Orcs Software" (`co_vert.jpg`), barra de carga con % y texto de estado, tiempo mínimo | `scenes/ui/splash.tscn` |
-| `MainScreen` | Demo "Hola Mundo" con contador de puntos | **Descartar** (no forma parte del juego; confírmalo en el paso 2) |
+| `MainScreen` | Demo "Hola Mundo" con contador de puntos | **Descartar** (confirmado en el paso 2) |
 | `MainMenuScreen` | Título CRAZY ORCS, "Guerrero activo" (modelo + piel), botón "Seleccionar Avatar", tarjetas de mundo con progreso `n / total` | `scenes/ui/main_menu.tscn` |
 | `AvatarSelectionScreen` | Botón Atrás, vista previa del orco, 1) elegir modelo, 2) elegir color de piel de ese modelo | `scenes/ui/avatar_selection.tscn` |
 | `LevelSelectorScreen` | Niveles de un mundo con estado BLOQUEADO / DISPONIBLE / SUPERADO, preselección inteligente, botón Comenzar | `scenes/ui/level_selector.tscn` |
@@ -35,11 +35,13 @@ Navegación: Menú → Avatar (y vuelta) · Menú → Selector de niveles del mu
 - **Salto y doble salto**: toque en la mitad derecha de la pantalla. Velocidades 960 y 880, gravedad −3400, máx. 2 saltos.
 - **Terreno multinivel**: segmentos planos, cuestas (el orco las sigue) y escalones abruptos que matan si chocas contra la pared.
 - **Peligros**: obstáculos sólidos (tronco, piedra musgosa, roca de cueva, estalagmita), fosos con pinchos (corto y largo), techos con estalactitas (Cuevas).
-- **Vidas**: 5 por partida. Al morir: animación de 0,72 s con rebote; si quedan vidas, **se reinicia el nivel desde el principio** conservando las vidas; si no, Game Over.
+- **Vidas**: 5 por partida. Al morir: animación de 0,72 s con rebote (480 u/s hacia arriba, −160 si es por techo); si quedan vidas, **se reinicia el nivel desde el principio en estado READY** (hay que volver a pulsar Start) conservando las vidas; si no, Game Over, que vuelve directo al menú principal.
 - **Meta**: línea de meta al final; al cruzarla, nivel superado y se guarda el progreso.
 - **Tutorial**: disparadores en coordenadas del nivel que pausan el juego con título y mensaje hasta tocar la pantalla (solo nivel 1 de Tierras Tóxicas).
 - **Cámara** que sigue al orco.
-- Tamaño del orco 44×52, longitud de nivel ≈ 6.800 u.
+- Tamaño del orco 44×52. La longitud de nivel varía (de 6.800 a 9.000 u) y la Meta está 220 u antes del final (en 6.400 de 6.800 en Tierras Tóxicas 1). Valores exactos y casos límite de colisión en `docs/paridad.md`.
+- **Escala**: Kotlin no dibuja 1:1, sino que muestra siempre 600 u de alto (`escala = alto / 600`), con el suelo al 81 % del alto y el orco al 17 % del ancho.
+- **Botón Atrás de Android**: en la partida vuelve al selector de niveles sin confirmación (el botón "Menú" va al menú principal); en avatar y selector, al menú; en el menú, cierra la app.
 
 ⚠️ En Kotlin la **Y crece hacia arriba** (suelo en 0, saltar suma). En Godot la Y crece hacia abajo. Hay que invertirla al pasar datos y física.
 
@@ -64,15 +66,15 @@ Navegación: Menú → Avatar (y vuelta) · Menú → Selector de niveles del mu
 
 ---
 
-## 2. Decisiones que tomarás por el camino
+## 2. Decisiones tomadas
 
-Te las preguntará Claude en los pasos 2 y 3. Mi recomendación entre paréntesis:
+Resueltas en el paso 2 (detalle y resto de decisiones en `docs/paridad.md`):
 
-1. ¿Se descarta la pantalla "Hola Mundo"? (sí).
-2. Arte: ¿portar el dibujo por código a `_draw()` de Godot o pasar a sprites? (**portar a `_draw()` primero** para tener paridad rápida; los sprites, después y por separado).
-3. Framework de tests: GUT o GdUnit4 (**GUT**, el que usa el mapa como ejemplo).
-4. Escala: 1 unidad Kotlin = 1 píxel en Godot sobre el viewport de 1280×720 (sí, y se ajusta tras el prototipo).
-5. Datos de niveles: ¿`Resource` `.tres` con listas de obstáculos/fosos/segmentos o `TileMapLayer`? (**Resource `.tres`**: los niveles son coordenadas, no rejillas, y Claude edita bien los `.tres`).
+1. Pantalla "Hola Mundo": **se descarta**.
+2. Arte: **se porta el dibujo por código a `_draw()`**; los sprites, después y por separado.
+3. Framework de tests: **GUT**.
+4. Escala: mundo en unidades Kotlin (1 u = 1 px en los datos, solo con la Y invertida), `Camera2D` con zoom 1,2 (720 / 600), orco anclado al 17 % del ancho y suelo al 81 % del alto. Se ajusta tras el prototipo.
+5. Datos de niveles: **`Resource` `.tres`**.
 
 ---
 

@@ -54,11 +54,19 @@ Mapa completo de skills por fase: `mapa-skills-juegos-android.md` del proyecto d
 
 ## Tests
 
-- Framework: **pendiente** (GUT o GdUnit4, solo uno, versión GDScript). Cuando se elija, se instala en `addons/` y se apunta aquí el comando headless.
-- Tests en `tests/unit/` (lógica de `scripts/core/`) y `tests/scenes/` (escenas instanciadas).
+- Framework: **GUT 9.7** (`addons/gut/`). Configuración en `.gutconfig.json`.
+- Tests en `tests/unit/` (lógica de `scripts/core/`) y `tests/scenes/` (escenas instanciadas). Archivos `test_*.gd` que extienden `GutTest`.
+- Godot no está en el PATH: los scripts usan la variable `GODOT` o, por defecto, `C:\Users\juanj\Godot\Godot_v4.7.2-stable_win64_console.exe`.
+
+| Qué | Comando (desde la raíz, en Bash) |
+| --- | --- |
+| Todos los tests en headless | `tools/run-tests.sh` |
+| Un solo archivo | `tools/run-tests.sh -gselect=test_smoke.gd` |
+| Exportar APK debug (`build/crazy-orcs-debug.apk`) | `tools/export-apk-debug.sh` |
+
+Los dos scripts tienen permiso en `.claude/settings.json` para ejecutarse sin preguntar.
 
 ## Pendiente de configurar
 
 1. Preset de exportación Android (`export_presets.cfg`) con el nombre de paquete definitivo, Version Code 1 y Version Name 0.1.0.
 2. Mapa de entradas (acción `jump` y la de la habilidad extra) y controles táctiles.
-3. Framework de tests.

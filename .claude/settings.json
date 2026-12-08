@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tools/run-tests.sh)",
+      "Bash(tools/run-tests.sh:*)",
+      "Bash(./tools/run-tests.sh)",
+      "Bash(./tools/run-tests.sh:*)",
+      "Bash(tools/export-apk-debug.sh)",
+      "Bash(./tools/export-apk-debug.sh)"
+    ]
+  }
+}

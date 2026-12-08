@@ -49,7 +49,7 @@ Ya decidido: desplazamiento automático, controles táctiles (mitad derecha para
 ```
 project.godot        Configuración del proyecto (renderizador Compatibility, apaisado)
 scenes/              Escenas reutilizables
-  main.tscn          Escena de arranque (vacía por ahora)
+  ui/splash.tscn     Escena de arranque (carga el catálogo y abre el menú)
   game/              Partida (game.tscn) y vista del Nivel
   player/            Vista del orco
   ui/                Splash, menús, HUD y overlays

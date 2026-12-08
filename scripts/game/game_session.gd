@@ -13,6 +13,7 @@ var sim: RunSimulation
 @onready var _camera: CameraRig = %Camera
 @onready var _touch: TouchZones = %TouchZones
 @onready var _debug: Label = %DebugLabel
+@onready var _backdrop: BackdropView = %Backdrop
 
 
 func setup(params: Dictionary) -> void:
@@ -30,6 +31,7 @@ func _new_run() -> void:
 	var level := GameState.catalog.world(world_id).level(number)
 	sim = RunSimulation.new(level, GameState.catalog.config)
 	_level_view.show_level(level, world_id)
+	_backdrop.show_world(world_id)
 	var model := GameState.progress.active_model()
 	_orc_view.show_avatar(model, GameState.progress.skin_for(model.id))
 	_camera.snap(sim.orc.x, sim.ground_at(sim.orc.x + sim.orc.width * 0.5))
@@ -51,6 +53,7 @@ func _process(_delta: float) -> void:
 	_orc_view.update_pose(sim.orc, sim.phase, sim.death_progress)
 	var vp := get_viewport().get_visible_rect().size
 	_level_view.follow(Rect2(_camera.position - vp / (2.0 * _camera.zoom), vp / _camera.zoom))
+	_backdrop.update_camera(sim.orc.x, _camera.cam_y)
 	_debug.text = "%s · Vidas %d · META %d%%" % [RunSimulation.Phase.keys()[sim.phase], sim.lives, roundi(sim.advance * 100.0)]
 
 

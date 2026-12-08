@@ -1,11 +1,15 @@
 class_name LevelView
 extends Node2D
-## Vista del Nivel. Provisional (H2): formas simples. En H4 se dibuja con los painters de
-## GameRenderer.kt sin cambiar esta interfaz (ADR 0007).
+## Vista del Nivel (ADR 0007). Dibuja con los painters solo la parte visible bajo la cámara.
 
 var _level: LevelData
 var _world_id: StringName
 var _view := Rect2()
+
+
+## Rango de x de mundo que hay que dibujar para una vista dada.
+static func visible_range(view: Rect2, margin := 200.0) -> Vector2:
+	return Vector2(view.position.x - margin, view.end.x + margin)
 
 
 func show_level(level: LevelData, world_id: StringName) -> void:
@@ -22,16 +26,9 @@ func follow(view_rect: Rect2) -> void:
 func _draw() -> void:
 	if _level == null:
 		return
-	for s: TerrainSegmentData in _level.terrain:
-		draw_colored_polygon(PackedVector2Array([
-			WorldSpace.to_view(Vector2(s.start_x, s.start_y)), WorldSpace.to_view(Vector2(s.end_x, s.end_y)),
-			WorldSpace.to_view(Vector2(s.end_x, -600)), WorldSpace.to_view(Vector2(s.start_x, -600))]),
-			Color(0.28, 0.42, 0.14))
-	if _level.terrain.is_empty():
-		draw_rect(Rect2(-800, 0, _level.total_length + 2000, 600), Color(0.28, 0.42, 0.14))
-	for p: PitData in _level.pits:
-		draw_rect(WorldSpace.rect_to_view(p.x, p.base_y - p.depth, p.width, p.depth), Color(0.02, 0.02, 0.03))
-		draw_rect(WorldSpace.rect_to_view(p.x, p.base_y - p.depth, p.width, p.spike_height), Color(0.62, 0.65, 0.7))
+	var r := visible_range(_view) if _view.size.x > 0.0 else Vector2(-INF, INF)
+	TerrainPainter.draw(self, _level, r.x, r.y, _world_id)
+	# Provisional hasta la Tarea 20: Obstáculos, Techos y Meta como rectángulos.
 	for o: ObstacleData in _level.obstacles:
 		draw_rect(WorldSpace.rect_to_view(o.x, o.y, o.width, o.height), Color(0.45, 0.28, 0.14))
 	for c: CeilingData in _level.ceilings:

@@ -19,7 +19,7 @@ func _ready() -> void:
 func _make_card(w: WorldData) -> Button:
 	var card := Button.new()
 	card.theme_type_variation = &"WorldCard"
-	card.custom_minimum_size = Vector2(0, 110)
+	card.custom_minimum_size = Vector2(0, 160)
 	card.set_meta("world_id", w.id)
 	card.pressed.connect(SceneRouter.go_to.bind(&"level_selector", {"world_id": w.id}))
 	var row := HBoxContainer.new()
@@ -31,11 +31,13 @@ func _make_card(w: WorldData) -> Button:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.theme_type_variation = &"TightColumn"
 	for spec: Array in [[w.display_name, &"CardTitle"], [w.subtitle, &"MutedLabel"], ["", &"ProgressLabel"]]:
 		var l := Label.new()
 		l.text = spec[0]
 		l.theme_type_variation = spec[1]
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(l)
 	var go := Label.new()
 	go.text = "Niveles >"

@@ -39,6 +39,8 @@ func _make_card(w: WorldData) -> Button:
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(l)
+		if spec[1] == &"ProgressLabel":
+			card.set_meta("progress_label", l)
 	var go := Label.new()
 	go.text = "Niveles >"
 	go.theme_type_variation = &"BadgeLabel"
@@ -60,5 +62,5 @@ func _refresh() -> void:
 	_skin.text = "Piel: %s" % skin.display_name
 	for card: Node in _cards.get_children():
 		var w := GameState.catalog.world(card.get_meta("world_id"))
-		var progress_label: Label = card.get_child(0).get_child(0).get_child(2)
+		var progress_label: Label = card.get_meta("progress_label")
 		progress_label.text = "Progreso: %d / %d niveles" % [p.highest_completed(w.id), w.levels.size()]

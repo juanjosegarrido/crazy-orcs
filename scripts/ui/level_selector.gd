@@ -36,6 +36,7 @@ func _make_row(l: LevelData) -> Button:
 	h.offset_left = 20
 	h.offset_right = -20
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var labels: Array[Label] = []  # número, título, subtítulo y estado, en ese orden
 	for spec: Array in [[&"BadgeLabel", false], [&"", true], [&"StatusLabel", false]]:
 		var node: Control
 		if spec[1]:
@@ -47,15 +48,18 @@ func _make_row(l: LevelData) -> Button:
 				l2.theme_type_variation = variation
 				l2.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				node.add_child(l2)
+				labels.append(l2)
 		else:
 			node = Label.new()
 			node.theme_type_variation = spec[0]
 			node.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			node.custom_minimum_size = Vector2(56, 0)
 			(node as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			labels.append(node)
 		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		h.add_child(node)
 	row.add_child(h)
+	row.set_meta("labels", labels)
 	return row
 
 
@@ -81,14 +85,11 @@ func _refresh() -> void:
 		var n: int = row.get_meta("number")
 		var l := world.level(n)
 		var state := p.level_state(world_id, n)
-		var h := row.get_child(0)
-		var badge: Label = h.get_child(0)
-		var info := h.get_child(1)
-		var status: Label = h.get_child(2)
-		badge.text = "X" if state == S.LOCKED else str(n)
-		(info.get_child(0) as Label).text = l.short_label
-		(info.get_child(1) as Label).text = "Supera el Nivel %d para desbloquear" % (n - 1) if state == S.LOCKED else l.subtitle
-		status.text = ["BLOQUEADO", "DISPONIBLE", "SUPERADO"][state]
+		var labels: Array[Label] = row.get_meta("labels")
+		labels[0].text = "X" if state == S.LOCKED else str(n)
+		labels[1].text = l.short_label
+		labels[2].text = "Supera el Nivel %d para desbloquear" % (n - 1) if state == S.LOCKED else l.subtitle
+		labels[3].text = ["BLOQUEADO", "DISPONIBLE", "SUPERADO"][state]
 		row.disabled = state == S.LOCKED
 		row.set_pressed_no_signal(n == selected)
 	%SelectedLabel.text = "Nivel seleccionado: %s" % world.level(selected).short_label

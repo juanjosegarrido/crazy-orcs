@@ -26,6 +26,7 @@ var advance: float:
 var _terrain: TerrainProfile
 var _death_timer: float = 0.0
 var _phase_before_pause: Phase = Phase.READY
+var _shown_tutorials: Dictionary = {}  # se conserva toda la Partida, también tras morir
 
 
 func _init(lvl: LevelData, cfg: GameConfig) -> void:
@@ -61,6 +62,12 @@ func resume() -> void:
 		phase = _phase_before_pause
 
 
+func dismiss_tutorial() -> void:
+	if phase == Phase.TUTORIAL_PAUSED:
+		active_tutorial = null
+		phase = Phase.PLAYING
+
+
 func ground_at(x: float) -> float:
 	return _terrain.ground_height_at(x)
 
@@ -93,6 +100,14 @@ func _step_playing(dt: float, events: Array[RunEvent]) -> void:
 		orc.vx = 0.0
 		phase = Phase.FINISHED
 		events.append(RunEvent.make(RunEvent.Kind.FINISHED))
+		return
+	for t: TutorialTriggerData in level.tutorial:
+		if not _shown_tutorials.has(t.id) and orc.x >= t.trigger_x:
+			_shown_tutorials[t.id] = true
+			active_tutorial = t
+			phase = Phase.TUTORIAL_PAUSED
+			events.append(RunEvent.make(RunEvent.Kind.TUTORIAL_SHOWN, t))
+			return
 
 
 func _die(cause: HazardCheck.Kind, events: Array[RunEvent]) -> void:

@@ -112,6 +112,20 @@ Subtítulos de Mundos y Niveles: se copian tal cual de `GameModels.kt` (`BiomeId
 | Preselección | Último Nivel **Superado** (el 1 si no hay ninguno) | Siguiente Nivel **Disponible** sin superar; el 1 si no hay ninguno Superado; el último si están todos Superados | Mejorar |
 | Guardado | `SharedPreferences`: Modelo activo, Piel por Modelo y Nivel más alto Superado por Mundo; los valores corruptos vuelven al valor por defecto | `user://` con `save_version`, los mismos datos y la misma tolerancia a valores inválidos; sin migrar partidas de Kotlin | Mejorar (cambia el formato) |
 
+## Valores validados en el prototipo (paso 5)
+
+Probado con `prototypes/movimiento/` en el emulador (8 de diciembre de 2026): el salto se siente bien con los valores de Kotlin, así que se **conservan sin cambios**.
+
+| Valor | Final |
+| --- | --- |
+| Velocidad de carrera | 390 u/s |
+| Gravedad | −3.400 u/s² |
+| Salto / Doble salto | 960 / 880 u/s |
+| Cuenta atrás tras morir | 1,5 s |
+| Zoom de cámara | alto / 600 (1,2 en 720 px) |
+
+Pendiente: confirmarlo en un móvil real (el emulador no reproduce bien la latencia táctil). Si hace falta ajustar algo, se cambia aquí y en `data/game_config.tres`.
+
 ## Técnico
 
 | Tema | Decisión |

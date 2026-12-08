@@ -15,9 +15,17 @@ var countdown_left: float = 0.0
 var death_progress: float = 0.0
 var death_cause: HazardCheck.Kind = HazardCheck.Kind.NONE
 var active_tutorial: TutorialTriggerData = null
+## Avance hacia la Meta, 0..1; vale 1 al cruzarla (docs/paridad.md).
+var advance: float:
+	get:
+		if phase == Phase.FINISHED:
+			return 1.0
+		var span := level.finish.x - orc.width
+		return clampf(orc.x / span, 0.0, 1.0) if span > 0.0 else 0.0
 
 var _terrain: TerrainProfile
 var _death_timer: float = 0.0
+var _phase_before_pause: Phase = Phase.READY
 
 
 func _init(lvl: LevelData, cfg: GameConfig) -> void:
@@ -39,6 +47,18 @@ func jump() -> void:
 	if phase != Phase.PLAYING:
 		return
 	OrcPhysics.try_jump(orc, config)
+
+
+## Pausa desde PLAYING, COUNTDOWN o TUTORIAL_PAUSED; resume() vuelve a la fase previa.
+func pause() -> void:
+	if phase in [Phase.PLAYING, Phase.COUNTDOWN, Phase.TUTORIAL_PAUSED]:
+		_phase_before_pause = phase
+		phase = Phase.PAUSED
+
+
+func resume() -> void:
+	if phase == Phase.PAUSED:
+		phase = _phase_before_pause
 
 
 func ground_at(x: float) -> float:
@@ -72,6 +92,7 @@ func _step_playing(dt: float, events: Array[RunEvent]) -> void:
 		orc.x = maxf(level.finish.x - orc.width, 0.0)
 		orc.vx = 0.0
 		phase = Phase.FINISHED
+		events.append(RunEvent.make(RunEvent.Kind.FINISHED))
 
 
 func _die(cause: HazardCheck.Kind, events: Array[RunEvent]) -> void:

@@ -5,6 +5,8 @@ extends Control
 
 signal jump_pressed
 signal ability_pressed
+## Posición en pantalla de cada toque de salto (para el indicador de toque).
+signal jump_tapped(position: Vector2)
 
 
 func _input(event: InputEvent) -> void:
@@ -23,6 +25,7 @@ func process_touch(ev: InputEventScreenTouch) -> void:
 	if not ev.pressed:
 		return
 	if ev.position.x >= size.x * 0.5:
+		jump_tapped.emit(ev.position)
 		jump_pressed.emit()
 	else:
 		ability_pressed.emit()

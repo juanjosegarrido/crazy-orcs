@@ -8,6 +8,8 @@
 
 [ext_resource type="Script" path="res://scripts/game/backdrop_view.gd" id="6"]
 
+[ext_resource type="Script" path="res://scripts/game/tap_feedback.gd" id="7"]
+
 [node name="Game" type="Node"]
 script = ExtResource("1")
 
@@ -42,6 +44,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("5")
+
+[node name="TapFeedback" type="Node2D" parent="UI"]
+unique_name_in_owner = true
+script = ExtResource("7")
 
 [node name="DebugLabel" type="Label" parent="UI"]
 unique_name_in_owner = true

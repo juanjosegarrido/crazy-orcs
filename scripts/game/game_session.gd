@@ -14,6 +14,7 @@ var sim: RunSimulation
 @onready var _touch: TouchZones = %TouchZones
 @onready var _debug: Label = %DebugLabel
 @onready var _backdrop: BackdropView = %Backdrop
+@onready var _tap_feedback: TapFeedback = %TapFeedback
 
 
 func setup(params: Dictionary) -> void:
@@ -24,6 +25,7 @@ func setup(params: Dictionary) -> void:
 func _ready() -> void:
 	_touch.jump_pressed.connect(on_tap.bind(&"jump"))
 	_touch.ability_pressed.connect(on_tap.bind(&"ability"))
+	_touch.jump_tapped.connect(_on_jump_tapped)
 	_new_run()
 
 
@@ -88,3 +90,8 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		if sim != null:
 			sim.pause()
+
+
+func _on_jump_tapped(screen_pos: Vector2) -> void:
+	if sim.phase == RunSimulation.Phase.PLAYING:
+		_tap_feedback.show_at(screen_pos)

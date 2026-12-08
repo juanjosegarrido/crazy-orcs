@@ -164,7 +164,7 @@ Capacidad adicional que cada **Mundo** dará al **Orco**, además del **Salto**.
 6. Cruzar la **Meta** detiene al **Orco**, marca el **Nivel** como **Superado** y ofrece: siguiente **Nivel** (si lo hay en el mismo **Mundo**), reintentar o volver a los niveles.
 7. Los **Niveles** se desbloquean en orden dentro de cada **Mundo**: el **Nivel** n está **Disponible** cuando el n−1 está **Superado**. El **Nivel** 1 de cada **Mundo** está siempre **Disponible**; los **Mundos** no se bloquean entre sí.
 8. **Superar** un **Nivel** ya **Superado** o anterior no cambia el **Progreso**.
-9. La **Preselección** es el siguiente **Nivel** **Disponible** del **Mundo** (el 1 si no hay ninguno **Superado**).
+9. La **Preselección** es el siguiente **Nivel** **Disponible** del **Mundo** (el 1 si no hay ninguno **Superado**; el último si están todos **Superados**).
 10. Cada **Modelo** recuerda su propia **Piel**; cambiar de **Modelo** no cambia la **Piel** de los demás. Elegir una **Piel** convierte además ese **Modelo** en **Guerrero activo**.
 11. Cada **Aviso de tutorial** salta una sola vez por intento: tras una **Muerte**, el **Nivel** reinicia y los **Avisos** vuelven a aparecer.
 12. Los **Techos** solo existen en Cuevas; los **Obstáculos** de cada **Mundo** son los suyos y no se mezclan.
@@ -190,4 +190,3 @@ Capacidad adicional que cada **Mundo** dará al **Orco**, además del **Salto**.
 4. **Mitad izquierda de la pantalla.** Hoy no hace nada. ¿Se reserva para la **Habilidad extra**?
 5. **Elegir Piel cambia el Guerrero activo** (regla 10). ¿Intencionado, o elegir una **Piel** de otro **Modelo** no debería cambiar el **Guerrero activo**?
 6. **Enemigos.** El código Kotlin tiene un hueco preparado para enemigos móviles que no usa ningún **Nivel**. No está en este glosario; ¿se descarta o es un plan futuro?
-7. **Preselección con el Mundo terminado.** Si todos los **Niveles** del **Mundo** están **Superados** no queda ninguno **Disponible** sin superar. ¿Se preselecciona el último **Nivel** (como hacía Kotlin) o el primero?

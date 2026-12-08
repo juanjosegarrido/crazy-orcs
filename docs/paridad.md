@@ -124,7 +124,7 @@ Probado con `prototypes/movimiento/` en el emulador (8 de diciembre de 2026): el
 | Cuenta atrás tras morir | 1,5 s |
 | Zoom de cámara | alto / 600 (1,2 en 720 px) |
 
-Pendiente: confirmarlo en un móvil real (el emulador no reproduce bien la latencia táctil). Si hace falta ajustar algo, se cambia aquí y en `data/game_config.tres`.
+**Confirmado en un móvil real** (8 de diciembre de 2026, APK de la migración completa): el tacto del salto es correcto; los valores no cambian. Si más adelante hace falta ajustar algo, se cambia aquí y en `data/game_config.tres`.
 
 ## Técnico
 

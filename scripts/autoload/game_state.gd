@@ -1,22 +1,33 @@
 extends Node
-## Progreso vivo entre pantallas (ADR 0006): carga el catálogo y el guardado, aplica las
-## acciones del jugador, guarda tras cada cambio y avisa con progress_changed.
+## Progreso vivo entre pantallas (ADR 0006): catálogo y guardado, acciones del jugador,
+## guardado tras cada cambio y aviso con progress_changed.
+## No carga nada al arrancar: el splash carga el catálogo en hilo y lo entrega con use_catalog().
+## Si alguien lo pide antes (tests, escenas sueltas), se carga en ese momento.
 
 signal progress_changed
 
-var catalog: GameCatalog
-var progress: PlayerProgress
+var catalog: GameCatalog:
+	get:
+		if _catalog == null:
+			_catalog = load(GameCatalog.CATALOG_PATH)
+		return _catalog
+var progress: PlayerProgress:
+	get:
+		if _progress == null:
+			reload()
+		return _progress
+
+var _catalog: GameCatalog
+var _progress: PlayerProgress
 
 
-func _ready() -> void:
-	catalog = load(GameCatalog.CATALOG_PATH)
+func use_catalog(cat: GameCatalog) -> void:
+	_catalog = cat
 	reload()
 
 
 func reload() -> void:
-	if catalog == null:
-		catalog = load(GameCatalog.CATALOG_PATH)
-	progress = SaveCodec.decode(SaveManager.load_data(), catalog)
+	_progress = SaveCodec.decode(SaveManager.load_data(), catalog)
 
 
 func select_model(id: StringName) -> void:

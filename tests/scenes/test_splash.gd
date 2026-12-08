@@ -42,3 +42,10 @@ func test_progress_bar_reaches_100_when_loaded() -> void:
 	await wait_seconds(0.2)
 	assert_eq(s.get_node("%LoadingBar").value, 100.0)
 	s.queue_free()
+
+
+func test_hands_loaded_catalog_to_game_state() -> void:  # revisión M1
+	_splash(0.05)
+	await wait_seconds(0.3)
+	assert_eq(GameState.catalog, load(GameCatalog.CATALOG_PATH))
+	assert_not_null(GameState.progress)

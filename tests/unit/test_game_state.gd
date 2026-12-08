@@ -45,3 +45,17 @@ func test_complete_level_twice_emits_once() -> void:
 	GameState.complete_level(&"cuevas", 1)
 	GameState.complete_level(&"cuevas", 1)
 	assert_signal_emit_count(GameState, "progress_changed", 1)
+
+
+func test_does_not_load_catalog_at_startup() -> void:  # revisión M1: lo carga el splash, en hilo
+	var gs: Node = add_child_autofree(preload("res://scripts/autoload/game_state.gd").new())
+	assert_null(gs._catalog)
+	assert_eq(gs.catalog.worlds.size(), 2)  # si alguien lo pide antes, se carga igualmente
+
+
+func test_use_catalog_from_splash() -> void:
+	var gs: Node = add_child_autofree(preload("res://scripts/autoload/game_state.gd").new())
+	var cat: GameCatalog = load(GameCatalog.CATALOG_PATH)
+	gs.use_catalog(cat)
+	assert_eq(gs.catalog, cat)
+	assert_not_null(gs.progress)

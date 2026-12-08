@@ -32,6 +32,8 @@ static func decode(data: Variant, cat: GameCatalog) -> PlayerProgress:
 	var skins: Variant = migrated.get("skins", {})
 	if skins is Dictionary:
 		for model_id: Variant in skins:
+			if cat.model(StringName(str(model_id))) == null:
+				continue  # un Modelo desconocido no debe pasar su Piel a otro
 			p.select_model(StringName(str(model_id)))
 			p.set_active_skin(StringName(str(skins[model_id])))
 	var highest: Variant = migrated.get("highest_completed", {})

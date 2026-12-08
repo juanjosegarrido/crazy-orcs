@@ -45,3 +45,9 @@ func test_decode_empty_garbage_or_newer_gives_empty_progress() -> void:
 	for data: Variant in [{}, "basura", null, {"save_version": 2, "active_model": "kragor"}]:
 		var p := SaveCodec.decode(data, cat)
 		assert_eq([p.active_model().id, p.highest_completed(&"tierras_toxicas")], [&"grimjaw", 0])
+
+
+func test_skin_of_unknown_model_is_ignored() -> void:  # revisión final M3
+	var p := SaveCodec.decode({"save_version": 1, "active_model": "grimjaw",
+		"skins": {"grimjaw": "verde_clasico", "xxx": "carmesi"}, "highest_completed": {}}, cat)
+	assert_eq(p.skin_for(&"grimjaw").id, &"verde_clasico")

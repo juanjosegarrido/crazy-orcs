@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/orc_preview.gd" id="2"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ScreenBackground"
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ScreenMargin"
+
+[node name="Columns" type="HBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+
+[node name="WarriorPanel" type="PanelContainer" parent="SafeMargin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.92
+theme_type_variation = &"PanelDark"
+
+[node name="V" type="VBoxContainer" parent="SafeMargin/Columns/WarriorPanel"]
+layout_mode = 2
+
+[node name="Header" type="Label" parent="SafeMargin/Columns/WarriorPanel/V"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "GUERRERO ACTIVO"
+
+[node name="Row" type="HBoxContainer" parent="SafeMargin/Columns/WarriorPanel/V"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="OrcPreview" type="Control" parent="SafeMargin/Columns/WarriorPanel/V/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+script = ExtResource("2")
+
+[node name="Info" type="VBoxContainer" parent="SafeMargin/Columns/WarriorPanel/V/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="WarriorName" type="Label" parent="SafeMargin/Columns/WarriorPanel/V/Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CardTitle"
+
+[node name="WarriorRole" type="Label" parent="SafeMargin/Columns/WarriorPanel/V/Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+
+[node name="WarriorSkin" type="Label" parent="SafeMargin/Columns/WarriorPanel/V/Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AvatarButton" type="Button" parent="SafeMargin/Columns/WarriorPanel/V"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_type_variation = &"ActionButton"
+text = "Seleccionar Avatar"
+
+[node name="WorldPanel" type="PanelContainer" parent="SafeMargin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.12
+theme_type_variation = &"PanelDark"
+
+[node name="V" type="VBoxContainer" parent="SafeMargin/Columns/WorldPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="SafeMargin/Columns/WorldPanel/V"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "CRAZY ORCS"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="SafeMargin/Columns/WorldPanel/V"]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "SELECCIONAR MUNDO"
+horizontal_alignment = 1
+
+[node name="WorldCards" type="VBoxContainer" parent="SafeMargin/Columns/WorldPanel/V"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Footer" type="Label" parent="SafeMargin/Columns/WorldPanel/V"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Elige un mundo para ver y desbloquear sus niveles"
+horizontal_alignment = 1

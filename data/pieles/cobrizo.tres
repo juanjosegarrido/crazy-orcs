@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skin_data.gd" id="1_vpcny"]
+
+[resource]
+script = ExtResource("1_vpcny")
+id = &"cobrizo"
+display_name = "Cobrizo"
+base = Color(0.56078434, 0.28627452, 0.17254902, 1)
+shadow = Color(0.32156864, 0.14509805, 0.078431375, 1)
+highlight = Color(0.6901961, 0.38039216, 0.24313726, 1)

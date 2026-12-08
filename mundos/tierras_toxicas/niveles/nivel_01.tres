@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ceiling_data.gd" id="1_he2n1"]
+[ext_resource type="Script" path="res://scripts/resources/obstacle_data.gd" id="2_7ft7x"]
+[ext_resource type="Script" path="res://scripts/resources/pit_data.gd" id="3_7tpec"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="4_ebmyl"]
+[ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_osomi"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_b2s07"]
+
+[resource]
+script = ExtResource("4_ebmyl")
+number = 1
+short_label = "Nivel 1 • Tutorial"
+display_name = "Tierras Tóxicas • Nivel 1"
+subtitle = "Introducción: obstáculo, foso corto, doble salto y escalón"
+total_length = 6800.0
+finish = Vector2(6400, 52)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WorldData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_khhqy"]
+[ext_resource type="Resource" path="res://mundos/tierras_toxicas/niveles/nivel_01.tres" id="2_apkp3"]
+[ext_resource type="Resource" path="res://mundos/tierras_toxicas/niveles/nivel_02.tres" id="3_6iift"]
+[ext_resource type="Resource" path="res://mundos/tierras_toxicas/niveles/nivel_03.tres" id="4_bub7q"]
+[ext_resource type="Resource" path="res://mundos/tierras_toxicas/niveles/nivel_04.tres" id="5_feigw"]
+[ext_resource type="Script" path="res://scripts/resources/world_data.gd" id="6_4x1on"]
+
+[resource]
+script = ExtResource("6_4x1on")
+id = &"tierras_toxicas"
+display_name = "Tierras Tóxicas"
+subtitle = "4 niveles • Ruinas ácidas, troncos, piedras y fosos"
+levels = Array[ExtResource("1_khhqy")]([ExtResource("2_apkp3"), ExtResource("3_6iift"), ExtResource("4_bub7q"), ExtResource("5_feigw")])

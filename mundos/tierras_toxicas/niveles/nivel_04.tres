@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ceiling_data.gd" id="1_7xpaa"]
+[ext_resource type="Script" path="res://scripts/resources/obstacle_data.gd" id="2_7ijed"]
+[ext_resource type="Script" path="res://scripts/resources/pit_data.gd" id="3_1higq"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="4_uj6l2"]
+[ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_kvjgt"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_keeng"]
+
+[resource]
+script = ExtResource("4_uj6l2")
+number = 4
+short_label = "Nivel 4 • Colosos"
+display_name = "Tierras Tóxicas • Nivel 4"
+subtitle = "Obstáculos gigantes (+50% altura) que exigen doble salto"
+total_length = 9000.0
+finish = Vector2(8780, 0)

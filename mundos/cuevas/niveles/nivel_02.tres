@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ceiling_data.gd" id="1_oah2r"]
+[ext_resource type="Script" path="res://scripts/resources/obstacle_data.gd" id="2_b8n2w"]
+[ext_resource type="Script" path="res://scripts/resources/pit_data.gd" id="3_u1o4o"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="4_v7yyx"]
+[ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_f0og3"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_tk06i"]
+
+[resource]
+script = ExtResource("4_v7yyx")
+number = 2
+short_label = "Nivel 2 • Abismo"
+display_name = "Cuevas • Nivel 2"
+subtitle = "Túneles bajos y opresivos de máxima tensión"
+total_length = 8600.0
+finish = Vector2(8380, 0)

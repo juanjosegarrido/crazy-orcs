@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ceiling_data.gd" id="1_luc61"]
+[ext_resource type="Script" path="res://scripts/resources/obstacle_data.gd" id="2_rlalc"]
+[ext_resource type="Script" path="res://scripts/resources/pit_data.gd" id="3_ktp87"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="4_dxysg"]
+[ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_2bmpg"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_i4yqn"]
+
+[resource]
+script = ExtResource("4_dxysg")
+number = 2
+short_label = "Nivel 2 • Estándar"
+display_name = "Tierras Tóxicas • Nivel 2"
+subtitle = "Travesía clásica entre fosos, troncos y piedras ácidas"
+total_length = 7920.0
+finish = Vector2(7700, 0)

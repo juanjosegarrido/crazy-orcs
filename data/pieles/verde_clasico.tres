@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skin_data.gd" id="1_kdup8"]
+
+[resource]
+script = ExtResource("1_kdup8")
+id = &"verde_clasico"
+display_name = "Verde Clásico"
+base = Color(0.29411766, 0.41960785, 0.19607843, 1)
+shadow = Color(0.15686275, 0.23137255, 0.09803922, 1)
+highlight = Color(0.41960785, 0.56078434, 0.2784314, 1)

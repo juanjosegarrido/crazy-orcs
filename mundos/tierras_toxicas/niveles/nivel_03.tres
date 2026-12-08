@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ceiling_data.gd" id="1_na3sg"]
+[ext_resource type="Script" path="res://scripts/resources/obstacle_data.gd" id="2_q5d7c"]
+[ext_resource type="Script" path="res://scripts/resources/pit_data.gd" id="3_0fmyl"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="4_me66m"]
+[ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_gnjc7"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_ln3fr"]
+
+[resource]
+script = ExtResource("4_me66m")
+number = 3
+short_label = "Nivel 3 • Extremo"
+display_name = "Tierras Tóxicas • Nivel 3"
+subtitle = "Trampas encadenadas, cuestas y espaciado reducido"
+total_length = 8400.0
+finish = Vector2(8180, 0)

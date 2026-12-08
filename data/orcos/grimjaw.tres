@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrcModelData" format=3]
+
+[ext_resource type="Resource" path="res://data/pieles/verde_clasico.tres" id="1_5tibd"]
+[ext_resource type="Script" path="res://scripts/resources/orc_model_data.gd" id="2_gqonh"]
+
+[resource]
+script = ExtResource("2_gqonh")
+id = &"grimjaw"
+display_name = "Grimjaw"
+role_title = "Señor de Guerra"
+description = "Hombrera de acero con pinchos y cicatriz de batalla"
+default_skin = ExtResource("1_5tibd")
+war_paint = Color(0.54901963, 0.11372549, 0.09411765, 1)
+eye = Color(1, 0.7019608, 0, 1)

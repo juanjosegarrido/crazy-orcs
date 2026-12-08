@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrcModelData" format=3]
+
+[ext_resource type="Resource" path="res://data/pieles/cobrizo.tres" id="1_f0sma"]
+[ext_resource type="Script" path="res://scripts/resources/orc_model_data.gd" id="2_sw8tk"]
+
+[resource]
+script = ExtResource("2_sw8tk")
+id = &"vorgath"
+display_name = "Vorgath"
+role_title = "Coloso de Hierro"
+description = "Yelmo forjado con remaches y doble hombrera blindada"
+default_skin = ExtResource("1_f0sma")
+war_paint = Color(0.21568628, 0.2784314, 0.30980393, 1)
+eye = Color(1, 0.43137255, 0.2509804, 1)

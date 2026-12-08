@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OrcModelData" format=3]
+
+[ext_resource type="Resource" path="res://data/pieles/ceniza_oscura.tres" id="1_mg7da"]
+[ext_resource type="Script" path="res://scripts/resources/orc_model_data.gd" id="2_m3i76"]
+
+[resource]
+script = ExtResource("2_m3i76")
+id = &"kragor"
+display_name = "Kragor"
+role_title = "Corsario Tuerto"
+description = "Parche de cuero en el ojo, bandana y pendiente dorado"
+default_skin = ExtResource("1_mg7da")
+war_paint = Color(0.16862746, 0.13333334, 0.11372549, 1)
+eye = Color(1, 0.32156864, 0.32156864, 1)

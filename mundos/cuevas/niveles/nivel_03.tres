@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ceiling_data.gd" id="1_arxkg"]
+[ext_resource type="Script" path="res://scripts/resources/obstacle_data.gd" id="2_cpm7f"]
+[ext_resource type="Script" path="res://scripts/resources/pit_data.gd" id="3_g7o06"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="4_q81t1"]
+[ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_a8uy5"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_jfw4r"]
+
+[resource]
+script = ExtResource("4_q81t1")
+number = 3
+short_label = "Nivel 3 • Sima Profunda"
+display_name = "Cuevas • Nivel 3"
+subtitle = "Terreno multinivel con caídas abruptas bajo techo letal"
+total_length = 8200.0
+finish = Vector2(7980, 0)

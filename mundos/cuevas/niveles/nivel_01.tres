@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ceiling_data.gd" id="1_75ar1"]
+[ext_resource type="Script" path="res://scripts/resources/obstacle_data.gd" id="2_j7vm3"]
+[ext_resource type="Script" path="res://scripts/resources/pit_data.gd" id="3_pw1k6"]
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="4_opp3i"]
+[ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_w0tts"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_ybcpk"]
+
+[resource]
+script = ExtResource("4_opp3i")
+number = 1
+short_label = "Nivel 1 • Galerías"
+display_name = "Cuevas • Nivel 1"
+subtitle = "Bóvedas subterráneas con estalactitas y estalagmitas"
+total_length = 7920.0
+finish = Vector2(7700, 0)

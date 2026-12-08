@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skin_data.gd" id="1_leenc"]
+
+[resource]
+script = ExtResource("1_leenc")
+id = &"carmesi"
+display_name = "Carmesí"
+base = Color(0.4862745, 0.19607843, 0.19607843, 1)
+shadow = Color(0.2901961, 0.101960786, 0.101960786, 1)
+highlight = Color(0.6392157, 0.29411766, 0.29411766, 1)

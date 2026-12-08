@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="GameCatalog" format=3]
+
+[ext_resource type="Resource" path="res://data/game_config.tres" id="1_x07a6"]
+[ext_resource type="Resource" path="res://data/orcos/grimjaw.tres" id="2_w577j"]
+[ext_resource type="Script" path="res://scripts/resources/orc_model_data.gd" id="3_encgv"]
+[ext_resource type="Resource" path="res://data/orcos/kragor.tres" id="4_mx2xe"]
+[ext_resource type="Resource" path="res://data/orcos/drekthar.tres" id="5_5m5a8"]
+[ext_resource type="Resource" path="res://data/orcos/vorgath.tres" id="6_4pnu0"]
+[ext_resource type="Script" path="res://scripts/resources/game_catalog.gd" id="7_3xul1"]
+[ext_resource type="Script" path="res://scripts/resources/skin_data.gd" id="8_o0rkn"]
+[ext_resource type="Resource" path="res://data/pieles/verde_clasico.tres" id="9_6asyn"]
+[ext_resource type="Resource" path="res://data/pieles/marron_tierra.tres" id="10_jwx06"]
+[ext_resource type="Resource" path="res://data/pieles/cobrizo.tres" id="11_v7plv"]
+[ext_resource type="Resource" path="res://data/pieles/ceniza_oscura.tres" id="12_u5gxg"]
+[ext_resource type="Resource" path="res://data/pieles/acido_toxico.tres" id="13_042fl"]
+[ext_resource type="Resource" path="res://data/pieles/carmesi.tres" id="14_2nc3m"]
+[ext_resource type="Script" path="res://scripts/resources/world_data.gd" id="15_23h72"]
+[ext_resource type="Resource" path="res://mundos/tierras_toxicas/mundo.tres" id="16_1v3h6"]
+[ext_resource type="Resource" path="res://mundos/cuevas/mundo.tres" id="17_r840p"]
+
+[resource]
+script = ExtResource("7_3xul1")
+worlds = Array[ExtResource("15_23h72")]([ExtResource("16_1v3h6"), ExtResource("17_r840p")])
+models = Array[ExtResource("3_encgv")]([ExtResource("2_w577j"), ExtResource("4_mx2xe"), ExtResource("5_5m5a8"), ExtResource("6_4pnu0")])
+skins = Array[ExtResource("8_o0rkn")]([ExtResource("9_6asyn"), ExtResource("10_jwx06"), ExtResource("11_v7plv"), ExtResource("12_u5gxg"), ExtResource("13_042fl"), ExtResource("14_2nc3m")])
+default_model = ExtResource("2_w577j")
+config = ExtResource("1_x07a6")

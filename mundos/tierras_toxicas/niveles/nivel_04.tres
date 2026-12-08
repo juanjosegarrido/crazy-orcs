@@ -7,6 +7,134 @@
 [ext_resource type="Script" path="res://scripts/resources/terrain_segment_data.gd" id="5_kvjgt"]
 [ext_resource type="Script" path="res://scripts/resources/tutorial_trigger_data.gd" id="6_keeng"]
 
+[sub_resource type="Resource" id="Resource_7xpaa"]
+script = ExtResource("2_7ijed")
+id = &"t4_obs_intro"
+x = 960.0
+width = 50.0
+height = 82.0
+
+[sub_resource type="Resource" id="Resource_7ijed"]
+script = ExtResource("2_7ijed")
+id = &"t4_obs_tall_1"
+x = 1520.0
+width = 62.0
+height = 156.0
+visual = 1
+
+[sub_resource type="Resource" id="Resource_1higq"]
+script = ExtResource("2_7ijed")
+id = &"t4_obs_mid_1"
+x = 2820.0
+y = 82.0
+width = 52.0
+height = 86.0
+
+[sub_resource type="Resource" id="Resource_uj6l2"]
+script = ExtResource("2_7ijed")
+id = &"t4_obs_tall_2"
+x = 3520.0
+y = 82.0
+width = 64.0
+height = 160.0
+
+[sub_resource type="Resource" id="Resource_kvjgt"]
+script = ExtResource("2_7ijed")
+id = &"t4_obs_tall_3"
+x = 5160.0
+y = 20.0
+width = 64.0
+height = 154.0
+visual = 1
+
+[sub_resource type="Resource" id="Resource_keeng"]
+script = ExtResource("2_7ijed")
+id = &"t4_obs_mid_2"
+x = 6680.0
+y = 70.0
+width = 52.0
+height = 88.0
+
+[sub_resource type="Resource" id="Resource_v1jj0"]
+script = ExtResource("2_7ijed")
+id = &"t4_obs_tall_4"
+x = 7240.0
+y = 70.0
+width = 66.0
+height = 162.0
+visual = 1
+
+[sub_resource type="Resource" id="Resource_xrd1v"]
+script = ExtResource("2_7ijed")
+id = &"t4_obs_end"
+x = 8340.0
+width = 54.0
+height = 92.0
+
+[sub_resource type="Resource" id="Resource_aexug"]
+script = ExtResource("3_1higq")
+id = &"t4_pit_1"
+x = 3980.0
+width = 140.0
+base_y = 82.0
+
+[sub_resource type="Resource" id="Resource_gww7n"]
+script = ExtResource("3_1higq")
+id = &"t4_pit_2"
+x = 5720.0
+width = 250.0
+base_y = 20.0
+is_long = true
+
+[sub_resource type="Resource" id="Resource_lgk6k"]
+script = ExtResource("5_kvjgt")
+end_x = 2100.0
+
+[sub_resource type="Resource" id="Resource_lx15g"]
+script = ExtResource("5_kvjgt")
+start_x = 2100.0
+end_x = 2560.0
+end_y = 82.0
+
+[sub_resource type="Resource" id="Resource_matj8"]
+script = ExtResource("5_kvjgt")
+start_x = 2560.0
+end_x = 4350.0
+start_y = 82.0
+end_y = 82.0
+
+[sub_resource type="Resource" id="Resource_pt114"]
+script = ExtResource("5_kvjgt")
+start_x = 4350.0
+end_x = 4720.0
+start_y = 82.0
+end_y = 20.0
+
+[sub_resource type="Resource" id="Resource_68g3v"]
+script = ExtResource("5_kvjgt")
+start_x = 4720.0
+end_x = 6200.0
+start_y = 20.0
+end_y = 20.0
+
+[sub_resource type="Resource" id="Resource_v2jjr"]
+script = ExtResource("5_kvjgt")
+start_x = 6200.0
+end_x = 7650.0
+start_y = 70.0
+end_y = 70.0
+
+[sub_resource type="Resource" id="Resource_tbj61"]
+script = ExtResource("5_kvjgt")
+start_x = 7650.0
+end_x = 8050.0
+start_y = 70.0
+
+[sub_resource type="Resource" id="Resource_tyups"]
+script = ExtResource("5_kvjgt")
+start_x = 8050.0
+end_x = 9400.0
+
 [resource]
 script = ExtResource("4_uj6l2")
 number = 4
@@ -15,3 +143,6 @@ display_name = "Tierras Tóxicas • Nivel 4"
 subtitle = "Obstáculos gigantes (+50% altura) que exigen doble salto"
 total_length = 9000.0
 finish = Vector2(8780, 0)
+terrain = Array[ExtResource("5_kvjgt")]([SubResource("Resource_lgk6k"), SubResource("Resource_lx15g"), SubResource("Resource_matj8"), SubResource("Resource_pt114"), SubResource("Resource_68g3v"), SubResource("Resource_v2jjr"), SubResource("Resource_tbj61"), SubResource("Resource_tyups")])
+obstacles = Array[ExtResource("2_7ijed")]([SubResource("Resource_7xpaa"), SubResource("Resource_7ijed"), SubResource("Resource_1higq"), SubResource("Resource_uj6l2"), SubResource("Resource_kvjgt"), SubResource("Resource_keeng"), SubResource("Resource_v1jj0"), SubResource("Resource_xrd1v")])
+pits = Array[ExtResource("3_1higq")]([SubResource("Resource_aexug"), SubResource("Resource_gww7n")])
